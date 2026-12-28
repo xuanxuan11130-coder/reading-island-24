@@ -153,7 +153,7 @@ dialog{background:var(--paper);border:none;border-radius:25px;padding:0;color:va
 <script>
 
 const kinds={drag:'材料拖拽',pick:'单选',art:'选图',join:'连线',ring:'原文圈画',photo:'画面取景',memo:'遮挡背诵',say:'说一说'}
-const skills=['找信息','理关系','找关键','懂表达','串全文','学着用']
+const skills=["找信息","理关系","找词句","品表达","理一理","说或背"]
 const stepName=i=>`第${'一二三'[i]}关`
 // 只引用本题用到的短句。同一个片段可供出题、提示和回读使用。
 const wellLine='青蛙坐在井里。小鸟飞来，落在井沿上。',wellSky='天无边无际，大得很哪！',wellLook='不信，你跳出井来看一看吧。'
@@ -161,37 +161,37 @@ const darkLine='满天的乌云，黑沉沉地压下来。',webLine='一只蜘�
 const sideHoles='大桥洞顶上的左右两边，还各有两个拱形的小桥洞。',flood='发大水的时候，河水还可以从四个小桥洞流过。',pretty='这座桥不但坚固，而且美观。'
 const leafLine='荷叶挨挨挤挤的，像一个个碧绿的大圆盘。',riseLine='白荷花在这些大圆盘之间冒出来。',flowerLines=['有的才展开两三片花瓣儿。','有的花瓣儿全展开了，露出嫩黄色的小莲蓬。','有的还是花骨朵儿……']
 const lessons=[
-{title:'坐井观天',grade:'二上',steps:['井边的两位朋友','天到底有多大','跳出井口看看'],color:'#d6efd9',qs:[
- {k:'art',title:'哪幅图里，青蛙和小鸟的位置都对了？',quote:wellLine,arts:['wellB','wellA'],alt:['小鸟在井里，青蛙在井沿上','青蛙在井里，小鸟在井沿上'],ans:[1],read:['小鸟飞来，落在井沿上。'],hint:'“井沿”就是井口的边。先找小鸟，再看青蛙。',why:'小鸟落在井口的边上，青蛙坐在井里。'},
- {k:'join',title:'它们觉得天有多大？连一连。',a:['青蛙','小鸟'],b:['大得看不到边','只有井口那么大'],ans:[1,0],read:['天不过井口那么大，还用飞那么远吗？',wellSky],hint:'想想谁坐在井里，谁在天上飞。',why:'青蛙从井口看天，只看见一小块。小鸟飞得远，看不到天的边。'},
- {k:'ring',title:'小鸟用哪个词说天大得看不到边？',tokens:'天|无边无际，|大得|很哪！',ans:[1],read:[wellSky],hint:'找找带“边”的那个四字词。',why:'“无边无际”就是望不到边。'},
- {k:'art',title:'哪幅图更像小鸟看到的天空？',quote:wellSky,arts:['openSky','roundSky'],alt:['天空一直伸向远处的山和田野','从井底往上看，只有圆圆的一块天'],ans:[0],read:['飞了一百多里',wellSky],hint:'小鸟一直往前飞，哪片天望不到边？',why:'从井里抬头，天空被井口框住了。小鸟飞到高处，看到的天可大了！'},
- {k:'pick',title:'小兔想知道花园有多大，怎么做更好？',sub:'想想青蛙在井里看天的故事。',options:['从门缝里多看一会儿','走进花园，四处看看'],ans:[1],read:['我天天坐在井里，一抬头就能看见天。',wellLook],hint:'从门缝里看花园，和从井口看天有什么相像的地方？',why:'从门缝里只能看见一点儿。走进花园，换几个地方看，就能看得更全。'},
- {k:'say',clip:'voiceWell',title:'青蛙跳出井口，会对小鸟说什么？',sub:'你来当青蛙，接着讲故事吧。',start:'小鸟，小鸟，我看见……',sample:'小鸟，小鸟，我看见天一直连到远处的山边。我在井里只看见了一小块呀！',checks:['我说了跳出来后看见的景色。','我说出了青蛙对天的新看法。'],read:[wellLook,wellSky],hint:'接着小鸟的话，先说你看见了什么，再说现在觉得天有多大。'}
+{title:'坐井观天',grade:'二上',steps:["读懂课文","品味词句","学以致用"],color:'#d6efd9',qs:[
+ {k:'art',title:"读一读，哪幅图把青蛙和小鸟的位置画对了？",quote:wellLine,arts:['wellB','wellA'],alt:['小鸟在井里，青蛙在井沿上','青蛙在井里，小鸟在井沿上'],ans:[1],read:['小鸟飞来，落在井沿上。'],hint:'“井沿”就是井口的边。先找小鸟，再看青蛙。',why:'小鸟落在井口的边上，青蛙坐在井里。'},
+ {k:'join',title:"青蛙和小鸟各觉得天有多大？",a:['青蛙','小鸟'],b:['大得看不到边','只有井口那么大'],ans:[1,0],read:['天不过井口那么大，还用飞那么远吗？',wellSky],hint:'想想谁坐在井里，谁在天上飞。',why:"青蛙在井底，只看见井口那么大的一块天。小鸟飞得远，觉得天大得很。"},
+ {k:'ring',title:"圈出小鸟说天很大的那个四字词。",tokens:'天|无边无际，|大得|很哪！',ans:[1],read:[wellSky],hint:"小鸟说自己望不到天的边。找一找，哪个词里有“边”？",why:'“无边无际”就是望不到边。'},
+ {k:'art',title:"读到“无边无际”，你会想到哪片天？",quote:wellSky,arts:['openSky','roundSky'],alt:['天空一直伸向远处的山和田野','从井底往上看，只有圆圆的一块天'],ans:[0],read:['飞了一百多里',wellSky],hint:'小鸟一直往前飞，哪片天望不到边？',why:"“无边无际”让人想到天一直伸向远方，怎么也望不到边。"},
+ {k:'pick',title:"青蛙只在井里看天。这个故事提醒我们什么？",sub:"想想青蛙和小鸟为什么说得不一样。",options:["在同一个地方多看几次，就能看全。","换个地方多看看，才能看得更全。"],ans:[1],read:['我天天坐在井里，一抬头就能看见天。',wellLook],hint:"青蛙天天看天，为什么只看到一小块？小鸟请它怎么做？",why:"井口挡住了青蛙的视线。只看一小块就下结论，容易看错。换个地方再看，才能看得更全。"},
+ {k:'say',clip:'voiceWell',title:'青蛙跳出井口，会对小鸟说什么？',sub:"你来当青蛙。先讲看见的景色，再说说现在觉得天有多大。",start:'小鸟，小鸟，我看见……',sample:'小鸟，小鸟，我看见天一直连到远处的山边。我在井里只看见了一小块呀！',checks:['我说了跳出来后看见的景色。','我说出了青蛙对天的新看法。'],read:[wellLook,wellSky],hint:'接着小鸟的话，先说你看见了什么，再说现在觉得天有多大。'}
 ]},
-{title:'雷雨',grade:'二下',steps:['雷雨来啦','藏在文字里的动作','我是天气观察员'],color:'#d7e8fb',qs:[
- {k:'art',title:'雷雨快来时，天空是什么样的？',arts:['dark','clear'],alt:['乌云低低地压在屋顶上','太阳出来了，天上挂着彩虹'],ans:[0],read:[darkLine],hint:'读一读“黑沉沉”，再看看哪幅图里的云又黑又低。',why:'雨还没下，满天的乌云已经压得很低了。'},
- {k:'join',title:'雨停了，小动物们在做什么？',a:['蜘蛛','青蛙','蝉'],b:['叫起来了','坐在网上'],multi:true,ans:[1,0,0],read:['蝉叫了。蜘蛛又坐在网上。','池塘里水满了，青蛙也叫起来了。'],hint:'“也”提醒我们，有两种小动物都在叫。',why:'雨后，蜘蛛又坐在网上，蝉和青蛙都叫起来了。'},
- {k:'ring',title:'哪个字写出了蜘蛛吊着丝往下落的样子？',tokens:'一只|蜘蛛|从|网上|垂|下来，|逃|走|了。',ans:[4],read:[webLine],hint:'先读到“下来”，留心它前面的那个字。',why:'一个“垂”字，让我们看见蜘蛛吊着一根丝往下落。'},
- {k:'art',title:'哪只蜘蛛正从网上“垂”下来？',quote:webLine,arts:['climb','drop','leap'],alt:['蜘蛛沿着树干爬','蜘蛛吊在丝下方','蜘蛛从网上跳开'],ans:[1],read:[webLine],hint:'找找哪只蜘蛛还连着一根丝，身子在丝的下方。',why:'蜘蛛吊着丝往下落，这就是“垂下来”。'},
- {k:'drag',title:'这些景象分别出现在什么时候？',labels:['雷雨前','雷雨中','雷雨后'],cards:['彩虹挂在天空','乌云压下来','看不清房子'],ans:[1,2,0],read:[darkLine,'往窗外望去，树啊，房子啊，都看不清了。',rainbow],hint:'照着课文的顺序读一遍。雨下得最大时，窗外是什么样？',why:'先是乌云压下来，接着大雨遮住了远处的房子，最后彩虹挂在天空。'},
- {k:'memo',title:'看着窗外的雨景，背一背这两句。',visual:'shower',clip:'voiceRain',chunks:[['雨中','雨越下越大。往窗外望去，{树啊，房子啊}，都{看不清}了。']],hint:'看图想一想，窗外有哪两样东西？雨这么大，还看得清吗？'}
+{title:'雷雨',grade:'二下',steps:["读懂课文","品味词句","学以致用"],color:'#d7e8fb',qs:[
+ {k:'art',title:"雷雨快来了，哪幅图画出了这时的天空？",arts:['dark','clear'],alt:['乌云低低地压在屋顶上','太阳出来了，天上挂着彩虹'],ans:[0],read:[darkLine],hint:'读一读“黑沉沉”，再看看哪幅图里的云又黑又低。',why:'雨还没下，满天的乌云已经压得很低了。'},
+ {k:'join',title:"雨停后，谁在叫？谁又坐在网上了？",a:['蜘蛛','青蛙','蝉'],b:['叫起来了','坐在网上'],multi:true,ans:[1,0,0],read:['蝉叫了。蜘蛛又坐在网上。','池塘里水满了，青蛙也叫起来了。'],hint:'“也”提醒我们，有两种小动物都在叫。',why:'雨后，蜘蛛又坐在网上，蝉和青蛙都叫起来了。'},
+ {k:'ring',title:"圈出写蜘蛛从网上下来的那个字。",tokens:'一只|蜘蛛|从|网上|垂|下来，|逃|走|了。',ans:[4],read:[webLine],hint:'先读到“下来”，留心它前面的那个字。',why:"“垂”写的是蜘蛛从网上下来的动作。“逃”写的是它接着做的事。"},
+ {k:'art',title:"哪只蜘蛛正从网上“垂”下来？",quote:webLine,arts:['climb','drop','leap'],alt:["蜘蛛沿着树干爬","蜘蛛吊着丝往下落","蜘蛛离开网，直接掉下去"],ans:[1],read:[webLine],hint:"看一看蜘蛛和网之间，哪只蜘蛛还连着一根丝？",why:"“垂”让人看到蜘蛛吊着丝往下落。换成“掉”，就看不出它还连着丝了。"},
+ {k:'drag',title:"这些景象出现在雷雨前、雷雨中，还是雷雨后？",labels:['雷雨前','雷雨中','雷雨后'],cards:['彩虹挂在天空','乌云压下来','看不清房子'],ans:[1,2,0],read:[darkLine,'往窗外望去，树啊，房子啊，都看不清了。',rainbow],hint:"先找雨停后的景象。再读一遍，什么时候连房子都看不清了？",why:'先是乌云压下来，接着大雨遮住了远处的房子，最后彩虹挂在天空。'},
+ {k:'memo',title:"看图，背一背写雨越下越大的两句话。",visual:'shower',clip:'voiceRain',chunks:[['雨中','雨越下越大。往窗外望去，{树啊，房子啊}，都{看不清}了。']],hint:'看图想一想，窗外有哪两样东西？雨这么大，还看得清吗？'}
 ]},
-{title:'赵州桥',grade:'三下',steps:['认识千年古桥','桥洞里的秘密','我是古桥小导游'],color:'#fee6c3',qs:[
- {k:'drag',title:'读一读，帮赵州桥填好名片。',quote:'赵州桥又叫安济桥，在河北省赵县的洨河上。隋朝的石匠李春设计并参加建造了这座桥。',adapt:true,labels:['另一个名字','设计者'],cards:['李春','安济桥','洨河'],ans:[1,0],read:['叫安济桥，又叫赵州桥。','它是隋朝的石匠李春设计并参加建造的'],hint:'找找桥的两个名字，再找石匠的名字。',why:'安济桥和赵州桥是同一座桥，李春是设计这座桥的人。'},
- {k:'photo',title:'找到大桥洞，再拍下旁边的一个小桥洞。',scene:'arch',targets:[[126,231,53,50,'小桥洞'],[239,187,55,49,'小桥洞'],[661,187,55,49,'小桥洞'],[774,231,53,50,'小桥洞']],read:[sideHoles],hint:'“各有两个”说的是左边两个，右边也有两个。挑一个拍下来吧。',why:'大桥洞左右两边各有两个小桥洞，一共四个。'},
- {k:'ring',title:'发大水时，河水还可以从哪儿流过？',byClause:true,tokens:'平时，河水从大桥洞流过，|发大水的时候，河水还可以从四个小桥洞流过。',ans:[1],read:[flood],hint:'先找表示时间的词，再看水从哪里流过。',why:'平时水从大桥洞流过。发大水时，四个小桥洞也能让水通过。'},
- {k:'pick',title:'多了四个小桥洞，有哪两个好处？',quote:'水有了更多的去路，冲到桥上的力量就小了。造桥还少用了石料。',adapt:true,options:['减轻水对桥的冲击','让桥面变得更宽','让桥身变得更轻'],ans:[0,2],read:['既减轻了流水对桥身的冲击力','又减轻了桥身的重量，节省了石料。'],hint:'读到两个“减轻”时停一下，看看分别减轻了什么。',why:'小桥洞让流水对桥的冲击变小，还让桥身更轻，节省了石料。'},
- {k:'join',title:'哪句话写桥很结实？哪句话写桥很好看？',a:['经历了上千年，桥还好好的','石栏上刻着漂亮的龙'],b:['美观','坚固'],ans:[1,0],read:[pretty,'栏板上雕刻着精美的图案'],hint:'“坚固”就是结实，“美观”就是好看。',why:'千年古桥依然挺立，说明它坚固。精美的图案让桥更美观。'},
- {k:'say',clip:'voiceBridge',title:'游客来了，给大家介绍一下赵州桥吧！',sub:'选一个你喜欢的地方，说说它特别在哪儿。',start:'大家好！请看赵州桥的……',sample:'大家好！请看大桥洞的两边，那里一共有四个小桥洞。发大水时，水也能从小桥洞流过去。',checks:['我介绍了桥的一个地方。','我说清了它的样子或用处。'],read:[sideHoles,'还有的刻着双龙戏珠。'],hint:'挑一处讲就好。可以说桥洞的用处，也可以说栏板上的图案。'}
+{title:'赵州桥',grade:'三下',steps:["读懂课文","品味词句","学以致用"],color:'#fee6c3',qs:[
+ {k:'drag',title:"赵州桥又叫什么？谁设计了它？",quote:'赵州桥又叫安济桥，在河北省赵县的洨河上。隋朝的石匠李春设计并参加建造了这座桥。',adapt:true,labels:['另一个名字','设计者'],cards:['李春','安济桥','洨河'],ans:[1,0],read:['叫安济桥，又叫赵州桥。','它是隋朝的石匠李春设计并参加建造的'],hint:'找找桥的两个名字，再找石匠的名字。',why:'安济桥和赵州桥是同一座桥，李春是设计这座桥的人。'},
+ {k:'photo',title:"大桥洞的两边有什么？拍下一个小桥洞。",scene:'arch',targets:[[126,231,53,50,'小桥洞'],[239,187,55,49,'小桥洞'],[661,187,55,49,'小桥洞'],[774,231,53,50,'小桥洞']],read:[sideHoles],hint:'“各有两个”说的是左边两个，右边也有两个。挑一个拍下来吧。',why:'大桥洞左右两边各有两个小桥洞，一共四个。'},
+ {k:'ring',title:"圈出写小桥洞用处的那半句话。",byClause:true,tokens:'平时，河水从大桥洞流过，|发大水的时候，河水还可以从四个小桥洞流过。',ans:[1],read:[flood],hint:"平时河水从哪儿过？发大水时，多了哪条路？",why:"“还可以”告诉我们，除了大桥洞，发大水时还有四个小桥洞能让河水流过。"},
+ {k:'pick',title:"“既”和“又”后面，各写了什么好处？",quote:"小桥洞既能减轻流水对桥身的冲击，又能减轻桥身的重量，节省石料。",adapt:true,options:["让水对桥的冲击变小","让桥面变得更宽","让桥身变得更轻"],ans:[0,2],read:['既减轻了流水对桥身的冲击力','又减轻了桥身的重量，节省了石料。'],hint:"先看“既”后面减轻了什么，再看“又”后面减轻了什么。各选一项。",why:"“既……又……”把两种好处连在了一起。一是水对桥的冲击小了，二是桥身轻了。"},
+ {k:'join',title:"哪些地方看出赵州桥既坚固又美观？",a:['经历了上千年，桥还好好的','石栏上刻着漂亮的龙'],b:['美观','坚固'],ans:[1,0],read:[pretty,'栏板上雕刻着精美的图案'],hint:'“坚固”就是结实，“美观”就是好看。',why:"桥过了上千年还好好的，说明它坚固。栏板上有精美的图案，说明它美观。"},
+ {k:'say',clip:'voiceBridge',title:"当一回小导游，介绍赵州桥吧！",sub:"挑一处你喜欢的地方，举个例子说说它特别在哪儿。",start:'大家好！请看赵州桥的……',sample:'大家好！请看大桥洞的两边，那里一共有四个小桥洞。发大水时，水也能从小桥洞流过去。',checks:["我告诉游客要看桥的哪一处。","我举了个例子，说清了它的样子或用处。"],read:[sideHoles,'还有的刻着双龙戏珠。'],hint:'挑一处讲就好。可以说桥洞的用处，也可以说栏板上的图案。'}
 ]},
-{title:'荷花',grade:'三下',steps:['走进荷花池','会说话的文字','一幅活的画'],color:'#fae0e2',qs:[
- {k:'pick',title:'是什么吸引“我”跑向荷花池？',options:['一阵清香','一阵歌声'],ans:[0],read:['一进门就闻到一阵清香。我赶紧往荷花池边跑去。'],hint:'读到“闻到”时，想想用的是鼻子还是耳朵。',why:'“我”一闻到清香，就赶紧往荷花池边跑去。'},
- {k:'join',title:'读一读，给三朵荷花连上对应的句子。',a:['才展开两三片花瓣儿','全展开了，露出小莲蓬','还是花骨朵儿'],b:['花瓣还合着','只打开了几片','花瓣全开了，能看见小莲蓬'],pics:['bud','half','full'],ans:[1,2,0],read:[flowerLines[0],flowerLines[1],flowerLines[2]],hint:'先找花瓣合着的那一朵，再看看哪一朵露出了小莲蓬。',why:'花骨朵儿还合着，半开的花只展开了几片，全开的花露出了小莲蓬。'},
- {k:'ring',title:'哪个词写出了荷叶又多又密？',tokens:'荷叶|挨挨挤挤|的，|像|一个个|碧绿的|大圆盘。',ans:[1],read:[leafLine],hint:'先读“像”前面的部分，找找写荷叶一片紧挨一片的词。',why:'“挨挨挤挤”写荷叶又多又密。“大圆盘”写荷叶的样子。'},
- {k:'art',title:'哪组图画出了白荷花“冒出来”的样子？',sub:'顺着箭头看一看，白荷花有什么变化？',quote:riseLine,arts:['spread','sprout'],alt:['花的高度没变，花瓣打开了','花从挨在一起的荷叶间往上长'],ans:[1],read:[leafLine,riseLine],hint:'“大圆盘”是荷叶。盯着花和叶子，看看哪朵花往上探出了头。',why:'“冒”让人看见白荷花从密密的荷叶间向上长。花瓣打开叫“展开”。'},
- {k:'drag',title:'哪些是“我”看到的，哪些是“我”想象的？',bins:['亲眼看到','心里想象'],cards:['自己变成荷花','荷叶挨挨挤挤','小鱼告诉我好梦','花瓣全展开了'],ans:[1,0,1,0],read:[leafLine,'我忽然觉得自己仿佛就是一朵荷花……','小鱼在脚下游过，告诉我昨夜做的好梦……'],hint:'找找“仿佛”。从这里开始，“我”把自己想成了什么？',why:'荷叶和盛开的荷花是眼前的景物。变成荷花、听小鱼讲梦，是“我”的想象。'},
- {k:'memo',title:'看图，背一背三种荷花的样子。',visual:'blooms',clip:'voiceLotus',chunks:[['三种花姿','有的{才展开两三片花瓣儿}。有的{花瓣儿全展开了}，露出嫩黄色的小莲蓬。有的还是{花骨朵儿}，看起来饱胀得马上要破裂似的。']],hint:'按图从左往右想，先是半开的，再是全开的，最后是还没开的。'}
+{title:'荷花',grade:'三下',steps:["读懂课文","品味词句","学以致用"],color:'#fae0e2',qs:[
+ {k:'pick',title:"“我”一进公园，什么把“我”引到了荷花池边？",options:['一阵清香','一阵歌声'],ans:[0],read:['一进门就闻到一阵清香。我赶紧往荷花池边跑去。'],hint:'读到“闻到”时，想想用的是鼻子还是耳朵。',why:'“我”一闻到清香，就赶紧往荷花池边跑去。'},
+ {k:'join',title:"三种花姿各是哪一朵？读一读，连一连。",a:['才展开两三片花瓣儿','全展开了，露出小莲蓬','还是花骨朵儿'],b:['花瓣还合着','只打开了几片','花瓣全开了，能看见小莲蓬'],pics:['bud','half','full'],ans:[1,2,0],read:[flowerLines[0],flowerLines[1],flowerLines[2]],hint:'先找花瓣合着的那一朵，再看看哪一朵露出了小莲蓬。',why:'花骨朵儿还合着，半开的花只展开了几片，全开的花露出了小莲蓬。'},
+ {k:'ring',title:"圈出写荷叶又多又密的那个词。",tokens:'荷叶|挨挨挤挤|的，|像|一个个|碧绿的|大圆盘。',ans:[1],read:[leafLine],hint:'先读“像”前面的部分，找找写荷叶一片紧挨一片的词。',why:"“挨挨挤挤”让人好像看见荷叶一片紧贴着一片。“碧绿的大圆盘”写出了颜色和形状。"},
+ {k:'art',title:'哪组图画出了白荷花“冒出来”的样子？',sub:"看箭头前后的变化，花瓣打开了，还是整朵花往上长了？",quote:riseLine,arts:['spread','sprout'],alt:['花的高度没变，花瓣打开了','花从挨在一起的荷叶间往上长'],ans:[1],read:[leafLine,riseLine],hint:'“大圆盘”是荷叶。盯着花和叶子，看看哪朵花往上探出了头。',why:'“冒”让人看见白荷花从密密的荷叶间向上长。花瓣打开叫“展开”。'},
+ {k:'drag',title:"把“我”看到的和想象的分一分。",bins:['亲眼看到','心里想象'],cards:['自己变成荷花','荷叶挨挨挤挤','小鱼告诉我好梦','花瓣全展开了'],ans:[1,0,1,0],read:[leafLine,'我忽然觉得自己仿佛就是一朵荷花……','小鱼在脚下游过，告诉我昨夜做的好梦……'],hint:'找找“仿佛”。从这里开始，“我”把自己想成了什么？',why:'荷叶和盛开的荷花是眼前的景物。变成荷花、听小鱼讲梦，是“我”的想象。'},
+ {k:'memo',title:"按课文的顺序，背一背三种荷花的样子。",visual:'blooms',clip:'voiceLotus',chunks:[['三种花姿','有的{才展开两三片花瓣儿}。有的{花瓣儿全展开了}，露出嫩黄色的小莲蓬。有的还是{花骨朵儿}，看起来饱胀得马上要破裂似的。']],hint:'按图从左往右想，先是半开的，再是全开的，最后是还没开的。'}
 ]}]
 
 const leaf=(x,y,s,rot,c)=>`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><path d="M-65 0C-74-20 -31-29 8-26Q69-24 68-3Q67 17 20 19L2-1L9 21Q-49 26-65 0" fill="${c}"/><g stroke="#e6efad" stroke-width=".8" fill="none" opacity=".57">${[-61,-40,-12,18,48,65].map((u,i)=>`<path d="M1 0Q${u*.7} -6 ${u} ${[-9,-20,-22,-23,-16,-7][i]}M1 0Q${u*.5} 5 ${u} ${[5,14,17,12,12,4][i]}"/>`).join('')}</g><ellipse rx="4" ry="1.8" cx="-20" cy="-10" fill="#f9ffff" opacity=".76"/></g>`
@@ -312,12 +312,12 @@ function viewSky(inside,n){
 }
 function spiderScene(type,n){
  const stand=type==='climb',silk=type==='drop'
- const x=stand?54:silk?158:213,y=stand?196:silk?217:204
+ const x=stand?54:silk?158:213,y=stand?196:silk?217:228
  return svgOf(gradient(n,'#7eafae','#ddf5ce',300,300)+bush(251,276,2.3,'#8ebe78')+bush(21,306,2.5,'#569364')+
  `<path d="M0 0H300V32L88 63 104 300H0" fill="#a97753"/><path d="M31 0q32 131 19 300M20 62l8 228M65 0l5 38 215-22M80 80l14 213" fill="none" stroke="#734833" opacity=".55" stroke-width="6" stroke-linecap="round"/>
  <g fill="none" stroke="#fbfffb" stroke-width="2.8"><path d="M91 129 Q194 150 263 38M92 100Q179 125 225 42M90 77Q155 97 188 47M91 54l49 73M91 54l103 46M91 54l144 14M91 54l16 77"/></g>
  ${tuft(213,34,1.1,'#699a44')+tuft(258,43,1.6,'#47875a')+tuft(129,300,1.4,'#36845a')+tuft(238,306,1.8,'#508e61')}
- ${silk?`<path d="M158 122v75" stroke="#55848a" stroke-width="8"/><path d="M158 122v75" stroke="white" stroke-width="5"/>`:stand?`<path d="M36 107l3 28m19-36 3 30" stroke="#f5d28d" stroke-width="5" stroke-linecap="round"/>`:`<path d="M151 133q55-29 63 31" stroke="#fcfff4" stroke-dasharray="8 9" stroke-linecap="round" stroke-width="5" fill="none"/><path d="M195 158l20 13 12-20" fill="none" stroke="#fcfff4" stroke-linecap="round" stroke-width="5"/>`}
+ ${silk?`<path d="M158 122v75" stroke="#55848a" stroke-width="8"/><path d="M158 122v75" stroke="white" stroke-width="5"/>`:stand?`<path d="M36 107l3 28m19-36 3 30" stroke="#f5d28d" stroke-width="5" stroke-linecap="round"/>`:`<path d="M153 131v81" stroke="#835020" stroke-dasharray="7 10" stroke-linecap="round" stroke-width="5" fill="none"/><path d="M140 203l13 16 13-16" fill="none" stroke="#835020" stroke-linecap="round" stroke-width="5"/>`}
  <g transform="translate(${x} ${y}) rotate(${stand?-24:silk?0:21})">${[-1,1].map(a=>`<path transform="scale(${a},1)" d="M18-15l16-16 9-2M20-8l22-3 7-11M21 2l20 6 6 10M19 12l16 12-2 12" fill="none" stroke="#373c52" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}<ellipse cy="-9" rx="27" ry="28" fill="#353c52"/><path d="M-12-25l12 7 12-7" stroke="#f4c17a" stroke-width="5" fill="none"/><ellipse cy="7" rx="28" ry="25" fill="#4f5470"/>${[-11,11].map(a=>`<circle cx="${a}" cy="4" r="10" fill="white"/><circle cx="${a+1}" cy="6" r="5.3" fill="#243442"/><circle cx="${a+3}" cy="4" r="1.8" fill="white"/>`).join('')}<path d="M-6 19q6 6 12 0" fill="none" stroke="#fff5ca" stroke-width="2.7" stroke-linecap="round"/></g>`,'0 0 300 300')
 }
 function petals(n){
@@ -358,11 +358,19 @@ function ic(key){return `<svg class="i" width="20" height="20" viewBox="0 0 24 2
 const cover=['wellA','clear','arch','lotus']
 const book=(j,thumb=false)=>draw(cover[j],thumb?['72 0 336 320','250 0 478 404','235 0 566 404','388 0 511 404'][j]:undefined).replace('<svg ',thumb?'<svg preserveAspectRatio="xMidYMid slice" ':'<svg ')
 let c=0,q=0, hint=false,info='',drag=null
-const key='isle24-reading-v2'
+const key='isle24-reading-v3'
 const fresh=()=>({p:[],pairs:[],active:-1,side:'',pt:[450,108],found:[],part:0,seen:[],mode:0,note:'',checks:[],done:false})
 const makeCourse=()=>Array.from({length:6},fresh)
 let data=lessons.map(makeCourse)
-try{let saved=JSON.parse(localStorage.getItem(key));if(saved?.length===4&&saved.every(r=>r.length===6)) data=saved}catch{}
+try{
+ const current=localStorage.getItem(key)
+ const saved=JSON.parse(current??localStorage.getItem('isle24-reading-v2'))
+ if(Array.isArray(saved)&&saved.length===4&&saved.every(r=>Array.isArray(r)&&r.length===6)){
+   data=saved
+   // The former garden problem has been replaced by a new question about the fable.
+   if(current===null)data[0][4]=fresh()
+ }
+}catch{}
 function save(){try{localStorage.setItem(key,JSON.stringify(data.map(row=>row.map(s=>({...s,note:'',active:-1,side:''})))))}catch{}}
 const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const item=()=>lessons[c].qs[q], state=()=>data[c][q],doneCount=j=>data[j].filter(x=>x.done).length
@@ -376,7 +384,7 @@ function go(j,i){
  render();window.scrollTo(0,0)
 }
 function overview(){
- $('menu').innerHTML=`<div class="row"><h2>题目一览</h2>${btn('close',ic('close'),'outline','aria-label="关闭"')}</div><p>点题目直接体验，打勾的已经完成。</p>`+lessons.map((l,j)=>`<div class="row"><h3>${l.title}</h3><div class="peek">${l.grade}　${doneCount(j)}/6${btn(`peek:${j}`,`预览小结 <i>›</i>`,"see",`aria-label="预览《${l.title}》小结"`)}</div></div><div class="jump">${l.qs.map((x,i)=>btn(`go:${j}:${i}`,`<b>${data[j][i].done?'✓':i+1}</b>${label(x)}`,j===c&&q===i?'chosen':data[j][i].done?'filled':'')).join('')}</div>`).join('')+`<details><summary>练习说明与课文参考</summary>选图、圈画、拖拽、连线、选择和取景可以判对错。背诵和说一说由孩子自己核对，不录音。点「我说好了」会朗读示例，点「对照原文」会朗读刚背的课文选段。都只自动播放一遍，可以停止或重听。进度保存在本浏览器，文字草稿只在本页暂存。<br>参考材料　<a href="https://lywgyxx.szftedu.cn/xkjc/yw/202209/U020220910610349617569.pdf#page=63" target="_blank" rel="noopener">坐井观天</a>　<a href="https://hanchacha.com/yuwen/16893217242561.html" target="_blank" rel="noopener">雷雨</a>　<a href="https://hanchacha.com/yuwen/16918440032793.html" target="_blank" rel="noopener">赵州桥</a>　《荷花》课文批注与《实验班》练习<br>提示中分行摘取与题目有关的短句。背诵时仅保留原文线索。</details>`
+ $('menu').innerHTML=`<div class="row"><h2>题目一览</h2>${btn('close',ic('close'),'outline','aria-label="关闭"')}</div><p>点题目直接体验，打勾的已经完成。</p>`+lessons.map((l,j)=>`<div class="row"><h3>${l.title}</h3><div class="peek">${l.grade}　${doneCount(j)}/6${btn(`peek:${j}`,`我的收获 <i>›</i>`,"see",`aria-label="预览《${l.title}》我的收获"`)}</div></div><div class="jump">${l.qs.map((x,i)=>btn(`go:${j}:${i}`,`<b>${data[j][i].done?'✓':i+1}</b>${label(x)}`,j===c&&q===i?'chosen':data[j][i].done?'filled':'')).join('')}</div>`).join('')+`<details><summary>练习说明与课文参考</summary>选图、圈画、拖拽、连线、选择和取景可以判对错。背诵和说一说由孩子自己核对，不录音。点「我说好了」会朗读示例，点「对照原文」会朗读刚背的课文选段。都只自动播放一遍，可以停止或重听。进度保存在本浏览器，文字草稿只在本页暂存。<br>参考材料　<a href="https://lywgyxx.szftedu.cn/xkjc/yw/202209/U020220910610349617569.pdf#page=63" target="_blank" rel="noopener">坐井观天</a>　<a href="https://hanchacha.com/yuwen/16893217242561.html" target="_blank" rel="noopener">雷雨</a>　<a href="https://hanchacha.com/yuwen/16918440032793.html" target="_blank" rel="noopener">赵州桥</a>　《荷花》课文批注与《实验班》练习<br>提示中分行摘取与题目有关的短句。背诵时仅保留原文线索。</details>`
  showPanel('练习导航')
 }
 function navigation(){
@@ -540,29 +548,7 @@ function actions(){
 
 // 每条收获只关联直接支撑它的阅读题。口头表达和背诵单独记录练习经历。
 
-const harvests=[
- {badge:'故事小侦探',voice:'扮成青蛙，告诉小鸟跳出井口后看见了什么',points:[
-  [[0,1],'我分清了它们的说法','青蛙坐在*井里*，觉得天只有井口大。小鸟落在*井沿*上，说天大得没有边。','谁在井里？谁觉得天很大？'],
-  [[2,3],'我读懂了“无边无际”','小鸟飞得很远，还是望不到天的边。这就是*无边无际*。','小鸟眼里的天是什么样的？'],
-  [[4,5],'我学会了换个地方看','隔着门缝看花园，就像坐在井里看天。*换个地方*，才能看得更全。','怎样才能看得更全？']
- ]},
- {badge:'天气观察员',voice:'看图背出描写大雨的两句话',points:[
-  [[0,1],'我发现了雨前雨后的不同','雨前，*乌云*压下来。雨后，蜘蛛又坐在网上，*蝉和青蛙*都叫了。','雨前天怎样？雨后谁在叫？'],
-  [[2,3],'我从“垂”字看到了动作','蜘蛛吊着一根丝，从网上往下落。一个“*垂*”字就写出了这个动作。','蜘蛛是怎样从网上下来的？'],
-  [[4,5],'我能按顺序说出雨景的变化','*雨前*乌云密布，*雨中*看不清房子，*雨后*天空挂起了彩虹。','按什么顺序介绍这场雨？']
- ]},
- {badge:'古桥小导游',voice:'向游客介绍赵州桥的一个特点',points:[
-  [[0,1],'我知道了桥的名字和样子','赵州桥又叫*安济桥*，由*李春*设计。大桥洞两边各有两个小桥洞。','谁设计了这座桥？小桥洞在哪儿？'],
-  [[2,3],'我发现了小桥洞的两个用处','发大水时，小桥洞能过水，*减轻冲击*。建桥时还能省石料，让*桥身更轻*。','为什么要在桥上开小桥洞？'],
-  [[4,5],'我能举例介绍桥的特点','古桥千年不倒，真*坚固*！栏板上刻着双龙戏珠，真*美观*！','怎样向游客介绍赵州桥？']
- ]},
- {badge:'荷塘观察家',voice:'照着三幅图，背一背描写荷花姿态的句子',points:[
-  [[0,1],'我能认出三种花姿','清香把“我”引到池边。白荷花有的*才展开两三片花瓣儿*，有的*全开了*，有的还是*花骨朵儿*。','什么吸引了“我”？花有哪三种样子？'],
-  [[2,3],'我读着词语就能想到画面','荷叶*挨挨挤挤*，又多又密。白荷花从叶子间*冒*出来，像在往上探头。','荷叶有多密？白荷花怎么长？'],
-  [[4,5],'我分清了看到的和想象的','荷叶和白荷花是*看到的*。自己变成荷花、听小鱼讲梦，是*想象的*。','“我”看见了什么，又想到了什么？']
- ]}
-]
-
+const harvests=[{"badge":"故事小侦探","voice":"扮成青蛙，讲讲跳出井口后的新发现","points":[[[0,1],"我知道它们眼中的天有多大","青蛙坐在*井里*，觉得天只有井口大。小鸟落在*井沿*上，说天望不到边。","青蛙和小鸟各在哪儿？它们觉得天有多大？"],[[2,3],"我读懂了“无边无际”","小鸟飞了很远，还是*望不到天的边*。这就是“无边无际”。","小鸟用哪个词说天大得望不到边？"],[[4,5],"我懂得了怎样看得更全","青蛙在井里只看见一小块天。想看得更全，可以*换个地方，多看看*。","青蛙怎样才能看得更全？"]]},{"badge":"天气观察员","voice":"看着雨景，背一背写大雨的两句话","points":[[[0,1],"我发现了雨前雨后的不同","雨前，*乌云*压下来。雨后，蜘蛛又坐在网上，*蝉和青蛙*都叫了。","雨前天空怎样？雨后小动物在做什么？"],[[2,3],"我从“垂”字看到了动作","“垂”让我想到蜘蛛*吊着丝往下落*。换成“掉”，就看不出它还连着丝了。","哪个字让你想到蜘蛛吊着丝往下落？"],[[4,5],"我理清了这场雨的变化","*雨前*乌云压下来，*雨中*看不清房子，*雨后*天空挂起了彩虹。","从乌云压下来到彩虹出现，中间发生了什么？"]]},{"badge":"古桥小导游","voice":"像小导游一样，举个例子介绍赵州桥","points":[[[0,1],"我认识了赵州桥","赵州桥又叫*安济桥*，由*李春*设计。大桥洞两边各有两个小桥洞。","谁设计了这座桥？小桥洞在哪儿？"],[[2,3],"我读懂了“既……又……”","这两个词把两种好处连在一起。小桥洞*既*能减轻水对桥的冲击，*又*能让桥身更轻。","“既”和“又”后面各写了什么好处？"],[[4,5],"我会用例子说明桥的特点","桥过了上千年还好好的，说明它*坚固*。栏板上刻着漂亮的龙，能看出它*美观*。","哪件事说明桥很结实？哪里能看出桥很美？"]]},{"badge":"荷塘观察家","voice":"按课文的顺序，背一背描写三种花姿的句子","points":[[[0,1],"我能分清三种花姿","*清香*把“我”引到池边。荷花有的才展开两三片花瓣儿，有的全开了，有的还是花骨朵儿。","什么把“我”引到池边？荷花有哪三种样子？"],[[2,3],"我从词句里看到了画面","“*挨挨挤挤*”写出荷叶又多又密。“*冒*”让我看到白荷花从叶子间向上探头。","荷叶有多密？白荷花怎样长出来？"],[[4,5],"我分清了看到的和想到的","荷叶和白荷花是“我”*看到的*。自己变成荷花、听小鱼讲梦，是“我”*想象的*。","哪些是眼前的景物？哪些是“我”的想象？"]]}]
 function award(){
  return `<svg class="award" viewBox="0 0 60 64" aria-hidden="true"><path d="M16 35 7 60l12-4 7 7 6-24 4 24 8-7 10 4-9-26" fill="#e86d48"/><path d="M18 41l-5 16m30-17 5 16" stroke="#ffbe6c" stroke-width="3"/><circle cx="30" cy="26" r="24" fill="#ffdd67" stroke="#e89c30" stroke-width="2"/><circle cx="30" cy="26" r="19" fill="#ffba3b" stroke="#fff6b6" stroke-width="2"/><path d="m30 11 4.6 9.7 10.7 1.4-7.9 7.5 2 10.4-9.4-5-9.4 5 2-10.4-7.9-7.5 10.7-1.4Z" fill="#ffffe1" stroke="#eba53a" stroke-width="1.2" stroke-linejoin="round"/></svg>`
 }
@@ -602,10 +588,10 @@ function finish(j=c,preview=false){
  <div class="honour"><h2>《${lesson.title}》<span>我的收获</span></h2>
  <div class="ribbon">${medal}</div></div>
  ${btn('close',ic('close'),'exit','aria-label="关闭"')}</div>
- ${preview?'<div class="sample">小结预览 · 不计入练习进度</div>':''}
+ ${preview?'<div class="sample">收获预览 · 不计入练习进度</div>':''}
  <div class="findings">${rows}</div>${experience(j,preview)}
  <div class="keepgoing">${btn('menu',ic('list')+'题目一览','quiet')}${nextBtn}</div></section>`
- showPanel(preview?'小结预览':'我的收获')
+ showPanel(preview?'收获预览':'我的收获')
 }
 
 
