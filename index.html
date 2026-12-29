@@ -432,6 +432,146 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:670px){
  .secondAnswer{display:block;padding-left:1.25em}
 }
+
+/* 密封试卷袋。封面与拆封动作沿用同一组纸张和绳扣。 */
+#brief{position:relative;--envHeight:clamp(454px,calc(64.4vh + 45px),621px);--papInk:#173f42}
+.isBrief header{min-height:44px}
+@media(max-width:670px){.isBrief header{min-height:36px}}
+.hasPacket #gridbtn{display:none}
+.hasPacket #count:empty{display:none}
+#brief .sealButton{display:block;position:relative;isolation:isolate;overflow:visible;border-radius:13px;width:100%;height:var(--envHeight);background:none;color:var(--papInk);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#brief .sealButton:active{transform:none}
+#brief .sealButton:focus-visible{outline:4px solid #147c6a;outline-offset:7px}
+.caseBody{position:absolute;inset:0;display:block;container-type:size;border-radius:12px;perspective:1150px;--tan:#e3b477;--chest:#bb8047;--edge:#c79053;--pale:#f8d99e}
+.kraftFront,.flapRotator,.topFlap,.seam,.caseSide{position:absolute;display:block;inset:0}
+.kraftFront{background:linear-gradient(180deg,#c68d52,#cb9759 10%,#edc68a 36%,#ecc185 71%,#dfad69);border:1.5px solid #c58e52;border-radius:12px;box-shadow:inset 0 -5px #9f693d29,inset 0 5px 8px #86572740,inset 0 0 24px #c4834233,0 5px 0 #c58c4e,0 8px 0 #a56e3e,0 18px 24px -8px #6241204d;isolation:isolate}
+.kraftTexture:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(101deg,transparent 0 9px,#6a371407 10px 11px,transparent 13px 21px);filter:url(#kraftGrain);opacity:.34;mix-blend-mode:multiply;pointer-events:none;border-radius:inherit;z-index:-1}
+.caseSide{border:1.5px dashed #99643179;border-radius:7px;inset:2.7cqh 2.8cqh}
+.caseSide:before,.caseSide:after{content:"";position:absolute;width:14%;height:13%;bottom:-2.6cqh;left:-2.8cqh;background:linear-gradient(to bottom left,transparent 49%,#9d5f2a45 50%,#ffedc34a 51%,transparent 52%);border-radius:0 0 0 12px;transform:scaleX(-1)}
+.caseSide:after{right:-2.8cqh;left:auto;transform:none}
+.flapRotator{height:18.5%;transform-origin:50% 1%;filter:drop-shadow(0 3px 1px #7c441769) drop-shadow(0 8px 6px #81481731)}
+.topFlap{border-radius:12px 12px 0 0;clip-path:polygon(0 0,100% 0,100% 19%,87% 94%,84% 100%,16% 100%,13% 94%,0 19%);background:linear-gradient(172deg,#f7d8a2,#edc186 55%,#d9a564);box-shadow:inset 0 2px 2px #ffedca,inset 0 0 0 1px #b77e3c;isolation:isolate}
+.seam{inset:0 15% 13%;border-bottom:1.5px dashed #aa733790;pointer-events:none}
+.eyelet{display:block;position:absolute;left:50%;width:8.4cqh;height:8.4cqh;transform:translate(-50%,-50%);background:radial-gradient(circle,#633419 0% 9%,#fce2a0 10% 13%,#edb152 15% 19%,#97602d 20% 23%,transparent 24%),linear-gradient(140deg,#ffe4ab,#d39d5c 69%,#c58d4a);border:1px solid #ae743a;border-radius:50%;box-shadow:inset 0 1.5px 1px #fff1c1,0 2px 0 #955827,0 5px 5px #53280d55}
+.upperEye{top:12.1cqh}.lowerEye{top:23.5cqh}
+.redCord{position:absolute;height:25cqh;width:16cqh;left:calc(50% - 8cqh);top:7cqh;overflow:visible;filter:drop-shadow(0 1px .6px #411a0b7d)}
+.redCord path{stroke-dasharray:1 1;stroke-dashoffset:0}
+.packetNo,.classified{font-size:clamp(13px,2.25cqw,22px);letter-spacing:.09em;line-height:1.14;position:absolute;top:43%;transform:translateY(-50%);color:#68421cce}
+.packetNo{font-family:Georgia,serif;left:10.4%;font-weight:700;letter-spacing:.12em;border-block:1px solid #8755249e;padding:.16em .1em}
+.classified{font-family:var(--kai);font-weight:850;right:9.7%;color:#b33320;transform:translateY(-47%) rotate(-8deg);border:.1em solid currentColor;outline:.06em solid currentColor;outline-offset:.12em;font-size:clamp(17px,2.65cqw,26px);padding:.11em .54em .05em;mix-blend-mode:multiply;opacity:.87;border-radius:2px;white-space:nowrap}
+.postalLabel{display:flex;position:absolute;left:8%;width:84%;top:32.2%;height:42%;background:linear-gradient(132deg,#fffdf0,#fff9e8 75%,#f9f1d7);border:1px solid #d0ad70;box-shadow:inset 0 2px 1px white,0 2px 0 #dfbd85,0 5px 7px #67401935;border-radius:4px;align-items:center;justify-content:space-evenly;transform:rotate(-.7deg)}
+.postalLabel:before{content:'';position:absolute;pointer-events:none;inset:1.55cqh;border:4px double #537c72;border-radius:2px}
+.labelWords{display:flex;flex-direction:column;align-items:center;justify-content:center;width:60%;padding-left:2%;height:85%;gap:1.6cqh;position:relative}
+.labelGrade{display:flex;align-items:center;gap:1.4cqw;color:#486b65;letter-spacing:.08em;font-size:clamp(16px,2.25cqw,22px);font-weight:660}
+.labelGrade i{height:1px;width:4.4cqw;background:#719087}
+.labelTitle{font:800 min(7.85cqw,12.3cqh)/1.18 var(--kai);letter-spacing:.08em;white-space:nowrap;padding-left:.08em;color:#153e3f}
+.labelDesc{border-top:1px dashed #98a99a;padding-top:1.55cqh;font-weight:600;letter-spacing:.02em;color:#43645e;font-size:clamp(15px,2cqw,20px);white-space:nowrap}
+.stampArea{width:32%;height:85%;position:relative;display:flex;align-items:center;justify-content:center;margin-right:3.6%}
+.stampFrame{display:flex;flex-direction:column;width:min(22cqw,35cqh);aspect-ratio:1.13;position:relative;background:#fffdf4;padding:5% 5% 2%;transform:rotate(7deg);box-shadow:0 0 0 1px #d5c6a8,0 4px 5px #85572529}
+.stampFrame:before{content:'';position:absolute;inset:-5px;z-index:-1;background:radial-gradient(circle at 5px 5px,#fffdf4 4.5px,transparent 4.9px) 0 0/10px 10px round}
+.stampFrame:after{content:'';position:absolute;inset:0;background:#fffdf4;z-index:-1}
+.stampImage{display:block;position:relative;flex:1;min-height:0;background:#e4f5e4;box-shadow:0 0 0 1px #3e695855}
+.stampImage svg{position:absolute;inset:0;width:100%;height:100%}
+.stamp2 .stampImage{background:linear-gradient(#b5ddec 0 34%,#78b9ad 34% 84%,#7fcec5 84%)}
+.stampFoot{font-size:clamp(11px,1.48cqw,15px);letter-spacing:.16em;display:flex;align-items:center;justify-content:center;gap:.5em;padding:.35em 0 0;line-height:1.3;color:#33685f}
+.stampFoot i{height:1px;width:13%;background:#33685f}
+.postLines{position:absolute;right:-13%;width:46%;bottom:16%;opacity:.6;transform:rotate(-7deg)}
+.openLabel{position:absolute;bottom:9.3%;left:50%;transform:translateX(-50%);height:11.6%;display:inline-flex;align-items:center;justify-content:center;padding:0 4.2cqw;border:1.5px solid #aa6513;box-shadow:inset 0 3px 0 #fff3af,0 3px 0 #db8b20,0 6px 0 #aa5a12,0 10px 14px #914c1844;background:linear-gradient(#ffdf60,#ffce41);color:#50300f;font-size:clamp(22px,3.15cqw,30px);font-weight:820;letter-spacing:.06em;border-radius:99px;gap:.45em;white-space:nowrap}
+.openLabel .mailIcon{width:1.16em;height:1.16em}
+.openLabel .tearChevron{height:.9em;width:.93em}
+.openLabel:before,.openLabel:after{content:"";position:absolute;width:1.4em;height:1.32em;background:#fff4cc;clip-path:polygon(0 4%,64% 19%,94% 35%,89% 38%,21% 27%,0 21%,0 4%,100% 47%,99% 55%,14% 79%,11% 67%,100% 47%);left:-1.85em;transform:rotate(9deg);pointer-events:none}
+.openLabel:after{left:auto;right:-1.85em;transform:scaleX(-1) rotate(9deg)}
+.caseFooter{position:absolute;left:0;right:0;bottom:3.6%;text-align:center;letter-spacing:.14em;font-weight:670;color:#6d3f17;font-size:clamp(13px,2.43cqh,16px)}
+@media(hover:hover){.sealButton:hover .openLabel{background:#ffe075;filter:brightness(1.035)}}
+.noiseFilter{position:absolute;inset:0}
+.sealMotion{position:absolute;z-index:3;inset:-30px -20px -34px;overflow:hidden;pointer-events:none;padding:30px 25px 34px 22px}
+#brief .sealMotion .sealButton{height:var(--caseHeight);opacity:1}
+.sealSparkles{position:absolute;inset:0;pointer-events:none;container-type:inline-size;z-index:4}
+.sealSparkles i{display:block;position:absolute;top:57%;left:50%;width:12px;height:17px;background:var(--dust);opacity:0;clip-path:polygon(0 14%,100% 0,85% 80%,12% 100%)}
+.sealSparkles i:nth-child(3n+1){width:24px;height:26px;clip-path:polygon(50% 0,63% 35%,100% 50%,65% 62%,50% 100%,36% 63%,0 50%,36% 36%)}
+#brief .pNote{gap:8px}
+.pNote .sealAgain{margin-left:auto}
+.pNote .challengeCopy{font-size:15px;font-weight:670;color:#1e6558}
+button.pBegin .i{fill:none}
+
+
+.paperDone{display:flex;position:absolute;right:4%;bottom:12%;align-items:center;gap:.33em;color:#ae3520;font:800 17px/1.2 var(--kai);letter-spacing:.05em;padding:.21em .4em;border:1px solid currentColor;border-radius:.2em;outline:2px solid currentColor;outline-offset:2px;background:#fff9e9;box-shadow:0 0 0 5px #fff9e9,0 6px 6px #69421636;transform:rotate(-7deg)}
+.paperDone:before,.paperDone:after{content:'★';font-size:.68em}
+@media(max-width:670px){.paperDone{right:3.8%;font-size:13px;bottom:12%}}
+@media(max-width:365px){.paperDone{font-size:11.5px}}
+@media(prefers-reduced-motion:no-preference){
+ .paperDone{animation:sealDone .36s .19s cubic-bezier(.28,.56,.3,1) both}
+ @keyframes sealDone{0%{opacity:0;transform:rotate(-14deg) scale(1.55)}67%{opacity:1;transform:rotate(-7deg) scale(.92)}100%{transform:rotate(var(--stampAngle,-7deg))}}
+}
+.crown:has(.paperDone) .land.scene0{top:0;width:min(47%,178px);background:linear-gradient(#c7eced 0 45%,#e4af79 55% 85%,#54b6b9)}
+.crown:has(.paperDone) .land.scene0>svg{height:calc(100% - 25px)}
+.crown:has(.scene0) .paperDone{bottom:8%;right:3.2%;--stampAngle:-3deg;transform:rotate(-3deg)}
+@media(max-width:670px){
+ .crown:has(.paperDone) .land.scene0{width:min(47%,137px)}
+ .crown:has(.paperDone) .land.scene0>svg{height:calc(100% - 23px)}
+}
+
+@media(min-width:671px) and (max-width:960px){#brief{--envHeight:clamp(426px,min(66vh,72vw),550px)}}
+@media(max-width:670px){
+ #brief{--envHeight:clamp(415px,min(calc(100svh - 172px),139vw),575px)}
+ .hasPacket #count{display:block;font-size:13px}
+ .caseSide{inset:12px}
+ .topFlap{clip-path:polygon(0 0,100% 0,100% 46%,84% 95%,80% 100%,20% 100%,16% 95%,0 46%)}
+ .seam{inset:0 20% 11%}
+ .packetNo,.classified{top:42%;font-size:15px}
+ .packetNo{left:8%}.classified{right:8%;font-size:17px}
+ .postalLabel{top:31%;height:45%;width:88%;left:6%;flex-direction:column;justify-content:center;gap:.8cqh}
+ .postalLabel:before{inset:7px;border-width:3px}
+ .labelWords{padding:0;width:90%;height:auto;gap:1cqh}
+ .labelGrade{font-size:clamp(13px,3.9cqw,17px);gap:2.5cqw}
+ .labelGrade i{width:8cqw}
+ .labelTitle{font-size:min(10.3cqw,8cqh)}
+ .labelDesc{font-size:clamp(12px,3.62cqw,16px);padding-top:0;border-top:none;line-height:1.28}
+ .stampArea{margin:0;order:-1;width:41%;height:37%;margin-bottom:.7cqh}
+ .stampFrame{width:auto;height:86%;padding:3%;aspect-ratio:1.55;transform:rotate(4deg)}
+ .stampFrame:before{inset:-4px;background-size:8px 8px;background-image:radial-gradient(circle at 4px 4px,#fffdf4 3.6px,transparent 4px)}
+ .stampFoot{display:none}
+ .postLines{right:-13%;bottom:10%;width:51%}
+ .openLabel{bottom:10%;height:10.4%;font-size:clamp(19px,5.4cqw,25px);padding:0 7.3cqw}
+ .caseFooter{bottom:3.7%}
+ .sealMotion{inset:-19px -10px -22px;padding:19px 14px 22px 10px}
+ #brief .pNote{gap:4px;margin-right:9px;flex-wrap:wrap}
+ #brief .pNote button{font-size:12px;min-height:35px}
+ #brief .pNote .challengeCopy{font-size:12.5px;letter-spacing:-.03em}
+ #brief .pNote button .i{width:14px}
+ .sealSparkles i{width:8px;height:12px}.sealSparkles i:nth-child(3n+1){width:15px;height:17px}
+}
+@media(max-width:370px){
+ #brief .pNote button{font-size:11px}#brief .pNote .challengeCopy{font-size:12px}
+ .labelTitle{font-size:min(10.4cqw,7cqh)}
+ .caseFooter{bottom:3.2%;font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .sealed .caseBody{animation:caseArrive .44s cubic-bezier(.13,.79,.29,1.1) both}
+ .sealed .openLabel{animation:invitation 3.3s 1.15s ease-in-out infinite}
+ .unfold .sealButton .caseBody{animation:awayCase .81s .535s cubic-bezier(.61,0,.54,.98) both}
+ .unfold .openLabel{animation:pressSeal .39s ease-in both}
+ .unfold .redCord path{animation:pullThread .48s .035s cubic-bezier(.63,.1,.31,1) both}
+ .unfold .flapRotator{animation:foldBack .59s .35s cubic-bezier(.5,.01,.34,1) both}
+ .unfold .pPage{animation:takeOut .88s .555s cubic-bezier(.16,.75,.31,1.01) both}
+ .unfold .pItem{animation:rollOut .27s ease-out both}
+ .unfold .pItem:nth-child(1){animation-delay:.82s}.unfold .pItem:nth-child(2){animation-delay:.89s}.unfold .pItem:nth-child(3){animation-delay:.96s}.unfold .pItem:nth-child(4){animation-delay:1.03s}.unfold .pItem:nth-child(5){animation-delay:1.1s}.unfold .pItem:nth-child(6){animation-delay:1.17s}
+ .unfold .pActions{animation:rollOut .28s 1.23s ease-out both}
+ .sealSparkles i{animation:paperBits .74s calc(.62s + var(--dt)) cubic-bezier(.23,.65,.45,1) both}
+ .gameArrive{animation:caseArrive .29s ease-out both}
+ @keyframes caseArrive{0%{transform:translateY(-9px) scale(.986);opacity:.4}100%{transform:none;opacity:1}}
+ @keyframes invitation{0%,78%,100%{transform:translateX(-50%)}85%{transform:translate(-50%,-3px) scale(1.025)}92%{transform:translate(-50%,0) scale(1.008)}}
+ @keyframes pressSeal{0%{transform:translate(-50%,0)}35%{transform:translate(-50%,4px) scale(.96)}100%{transform:translate(-50%,2px) scale(.94);opacity:.6}}
+ @keyframes pullThread{0%{stroke-dashoffset:0}95%{opacity:1}100%{stroke-dashoffset:-1;opacity:0}}
+ @keyframes foldBack{0%{transform:rotateX(0)}50%{filter:brightness(1.13);opacity:1}84%{opacity:1}100%{transform:rotateX(166deg);opacity:0}}
+ @keyframes awayCase{0%{transform:none}19%{transform:translateY(3%)}80%{opacity:1}100%{transform:translateY(128%) rotate(3deg);opacity:0}}
+ @keyframes takeOut{0%{transform:translateY(14%) scale(.943);opacity:0}18%{opacity:1}69%{transform:translateY(-1.4%) scale(.992) rotate(-.65deg)}100%{transform:none;opacity:1}}
+ @keyframes rollOut{0%{opacity:0;transform:translateY(11px)}100%{opacity:1;transform:none}}
+ @keyframes paperBits{0%{opacity:0}15%{opacity:1}72%{opacity:.9}100%{opacity:0;top:calc(57% + var(--dy));transform:translateX(var(--dx)) rotate(var(--angle)) scale(.58)}}
+}
+#brief:not(.unfold) .pOverview{animation:none}
+@media(prefers-reduced-motion:reduce){.sealed *,#brief .pPage{animation:none!important}}
+
 </style></head>
 <body class="isBrief"><div class="shell">
 <header><div class="brand"><svg width="49" height="49" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#135b51"/><circle cx="35" cy="16" r="5.2" fill="#ffd474"/><path d="M10 29q9-14 18-6t14 6l-13 8z" fill="#a1d980"/><path d="M20 25V9" stroke="#fff5db" stroke-width="2.2"/><path d="M20 9l10 4-10 4" fill="#ffb85a"/><path d="M6 28q10-1 20 6 9-7 20-6l-3 8q-9 1-17 6-8-5-17-6Z" fill="#fffae8"/><path d="M11 33q5 0 15 6 8-6 15-6" fill="none" stroke="#5aaba0" stroke-width="2"/></svg>课文冒险岛</div><div class="tools"><span id="count"></span><button type="button" id="sheetbtn" class="outline"></button><button type="button" data-act="menu" class="outline" id="gridbtn">题目一览</button></div></header>
@@ -672,6 +812,7 @@ function label(x){return x.pics?'图文连线':x.bins?'拖拽归类':x.k==='pick
 const first=j=>{let i=data[j].findIndex(z=>!z.done);return i<0?0:i}
 const btn=(act,txt,cl='',ext='')=>`<button type="button" data-act="${act}" class="${cl}" ${ext}>${txt}</button>`
 function go(j,i){
+ cancelPacket()
  document.body.classList.remove('isBrief')
  stopReading()
  c=j;q=i;hint=false;info='';drag=null
@@ -882,6 +1023,7 @@ function finish(j=c,preview=false){
  <div class="crown"><div class="land scene${j}">${art}</div>
  <div class="honour"><h2>《${lesson.title}》<span>我的收获</span></h2>
  <div class="ribbon">${medal}</div></div>
+ ${complete&&!preview?'<span class="paperDone">本卷已完成</span>':''}
  ${btn('close',ic('close'),'exit','aria-label="关闭"')}</div>
  ${preview?'<div class="sample">收获预览 · 不计入练习进度</div>':''}
  <div class="findings">${rows}</div>${experience(j,preview)}
@@ -1165,12 +1307,113 @@ function printExam(i){
  <div class="examLines${partner?(partner===5?" focusOne":" focusTwo"):""}">${lines.map(inkLine).join('')}${printFigure(figure)}</div></article>`
 }
 
+// Separately track the opening ceremony. It never changes saved exercise state.
+const openedPackets=new Set()
+const stillPaper=window.matchMedia('(prefers-reduced-motion: reduce)')
+let revealTimer, motionRun=0
+function cancelPacket(){
+ clearTimeout(revealTimer)
+ motionRun++
+ $('brief').classList.remove('sealed','unfold')
+ document.body.classList.remove('hasPacket')
+}
+function stampArt(j){
+ const box=['19 0 442 320','165 0 570 404','32 0 836 404','239 0 644 404'][j]
+ let art=draw(cover[j],box).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ')
+ if(j===2)art=draw('arch').replace('<svg ','<svg preserveAspectRatio="xMidYMid meet" ')
+ return `<span class="stampFrame stamp${j}"><span class="stampImage">${art}</span>
+ <span class="stampFoot"><i></i><strong>课文冒险岛</strong><i></i></span></span>
+ <svg class="postLines" viewBox="0 0 118 48">${[0,10,20,30].map(y=>`<path d="M2 ${y+10}C23 ${y-4} 40 ${y+24} 60 ${y+10}S96 ${y+23} 116 ${y+10}" stroke-linecap="round" stroke-width="2.3" stroke="#344b50" fill="none"/>`).join('')}</svg>`
+}
+function packetHtml(){
+ const j=c,title=lessons[j].title
+ const tagline=['浙江瑞安的期末卷里也有这一课！','这场雷雨，期末卷上也考过！','温州的期末卷也考过这座桥！','海南的期末卷也考过这池荷花！'][j]
+ const thread='M28 118C41 121 70 111 66 94C61 70 26 85 34 106C44 136 80 97 59 77L33 45C16 25 36 1 54 10C76 18 65 40 54 49L33 76C13 101 39 127 58 114C76 102 62 82 57 77L32 45C11 24 42 0 58 14C76 31 58 44 52 52L32 80C23 92 24 107 38 115C58 127 61 144 85 134'
+ return `<button class="sealButton" type="button" data-paper="unseal" aria-label="拆开《${title}》试卷，查看本课六道题">
+ <span class="caseBody" aria-hidden="true">
+ <span class="kraftFront kraftTexture">
+ <span class="caseSide"></span>
+ <span class="eyelet lowerEye"></span>
+ <span class="postalLabel">
+  <span class="labelWords">
+   <span class="labelGrade"><i></i>${papers[j].grade} · 语文<i></i></span>
+   <strong id="pTitle" class="labelTitle tLen${title.length}">${title}</strong>
+   <span class="labelDesc">${tagline}</span>
+  </span>
+  <span class="stampArea">${stampArt(j)}</span>
+ </span>
+ <span class="openLabel">
+  <svg viewBox="0 0 32 32" class="mailIcon" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M3 14L16 4l13 10v13H3z" fill="#ffed9a"/><path d="M8 17V7h16v10M3 14l13 9 13-9M13 12h6m-6 4h4"/></svg>
+ 拆开试卷<svg class="tearChevron" viewBox="0 0 26 28" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l7 7-7 7"/><path d="M14 7l7 7-7 7"/></svg>
+ </span>
+ <span class="caseFooter">3 关 · 6 题</span></span>
+ <span class="flapRotator">
+  <span class="topFlap kraftTexture"><span class="seam"></span>
+   <span class="packetNo">NO. 0${j+1}</span>
+   <span class="classified">密 封</span>
+  </span>
+  <span class="eyelet upperEye"></span>
+ </span>
+ <svg class="redCord" viewBox="0 0 96 150" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <path d="${thread}" pathLength="1" stroke="#671d12" stroke-width="3.9"/>
+ <path d="${thread}" pathLength="1" stroke="#d33821" stroke-width="2.6"/>
+ <path d="${thread}" pathLength="1" stroke="#ff9871" stroke-width=".75" transform="translate(-.45 -.75)"/></svg>
+ <svg height="0" width="0" class="noiseFilter"><filter id="kraftGrain" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".73" numOctaves="3" stitchTiles="stitch"/></filter></svg>
+ </span></button>`
+}
+function preparePacket(){
+ const root=$('brief')
+ root.classList.add('sealed')
+ document.body.classList.add('hasPacket')
+ root.innerHTML=packetHtml()
+ window.scrollTo(0,0)
+}
+function sparklePaper(){
+ return `<div class="sealSparkles" aria-hidden="true">${Array.from({length:14},(_,i)=>{
+  const dx=[-36,-29,-24,-14,-6,8,17,27,33,40,-39,23,31,-22][i]
+  const dy=[-34,-51,-20,-44,-58,-36,-57,-23,-47,-30,-13,-41,-9,-33][i]
+  return `<i style="--dx:${dx}cqw;--dy:${dy}%;--dt:${(i%4)*40}ms;--angle:${dx*4}deg;--dust:${['#f5b626','#e96c3e','#3ca889','#ffcc48'][i%4]}"></i>`
+ }).join('')}</div>`
+}
+function unsealPacket(e){
+ const root=$('brief'), trigger=root.querySelector('.sealButton')
+ if(!trigger||!root.classList.contains('sealed'))return
+ const j=c,run=++motionRun
+ const next=()=>{if(run!==motionRun)return
+  root.querySelector('.sealMotion')?.remove()
+  root.querySelector('.sealSparkles')?.remove()
+  root.classList.remove('unfold')
+  document.body.classList.remove('hasPacket')
+  for(const el of root.children)el.inert=false
+  openedPackets.add(j)
+  if(e.detail===0)root.querySelector('.pItem')?.focus({preventScroll:true})
+ }
+ const h=trigger.offsetHeight
+ trigger.querySelector('.labelTitle').removeAttribute('id')
+ trigger.disabled=true
+ root.classList.remove('sealed')
+ renderOverview()
+ if(stillPaper.matches){next();return}
+ const holder=document.createElement('div')
+ holder.className='sealMotion'
+ holder.setAttribute('aria-hidden','true')
+ holder.style.setProperty('--caseHeight',h+'px')
+ holder.appendChild(trigger)
+ for(const el of root.children)el.inert=true
+ root.appendChild(holder)
+ root.insertAdjacentHTML('beforeend',sparklePaper())
+ root.classList.add('unfold')
+ revealTimer=setTimeout(next,1540)
+}
+
+
 Object.assign(shapes,{startTour:'M5 3L20 12 5 21Z',pauseTour:'M8 5v14M16 5v14',chev:'M9 6l6 6-6 6',smallPaper:'M5 3h11l3 3v15H5zM9 8h4m-4 4h6m-6 4h4'})
 const tour=$('showcase')
 let pageIndex=0, moving=false, tourTimer=0, resumeSheet=false
 const blankText=t=>t.replace(/_([，。、”？]?)/g,'<span class="nobreak"><span class="pBlank" aria-label="空格"></span>$1</span>')
-const startText=()=>resumeSheet?'回到第 '+(q+1)+' 题':doneCount(c)===6?'回顾练习':doneCount(c)?'继续第 '+(q+1)+' 题':'开始闯关'
+const startText=()=>resumeSheet?'回到第 '+(q+1)+' 题':doneCount(c)===6?'回顾练习':doneCount(c)?'继续第 '+(q+1)+' 题':'开启挑战'
 function openSheet(j,back=false){
+ cancelPacket()
  stopReading()
  if($('grid').open)$('grid').close()
  resumeSheet=back
@@ -1184,6 +1427,10 @@ function openSheet(j,back=false){
  navigation()
  document.body.classList.add('isBrief')
 
+ if(back||openedPackets.has(j)){openedPackets.add(j);renderOverview()}
+ else preparePacket()
+}
+function renderOverview(){
  const {grade,rows}=papers[c]
  $('brief').innerHTML=`<div class="pPage pOverview">${paperFittings}
  <h2 id="pTitle">${grade}语文课内阅读练习卷</h2>
@@ -1191,7 +1438,7 @@ function openSheet(j,back=false){
  <div class="readingPrint"><p>${intros[c]}</p></div>
  <div class="pRows">${rows.map(([prompt],i)=>`<button class="pItem" type="button" data-paper="show-${i}" aria-haspopup="dialog">
  <span class="pNum">${i+1}.</span><span class="pPrompt">${originTag(i)}${blankText(prompt)}${scoreLabel(i,true)}</span>${ic('chev')}</button>`).join('')}</div>
- <div class="pNote"><span>点题看演示。标“参考”的分值由本卷拟定。</span><button data-paper="sources">${ic('smallPaper')}真题出处</button></div>
+ <div class="pNote"><span class="challengeCopy">${doneCount(c)===6?'6 道题都练过啦！':'6 道题，变成 3 关游戏！'}</span><button class="sealAgain" data-paper="repack">${ic('again')}再拆一次</button><button data-paper="sources">${ic('smallPaper')}真题出处</button></div>
  </div><div class="pActions"><button data-paper="play" class="pPlay">${ic('startTour')}逐题演示</button>
  <button data-paper="begin" class="pBegin">${startText()}${ic('next')}</button></div>`
  window.scrollTo(0,0)
@@ -1268,13 +1515,18 @@ function showRefs(){
 
 function paperAction(e){
  const op=e.target.closest('[data-paper]')?.dataset.paper
- if(!op)return
+ if(!op||$('brief').classList.contains('unfold'))return
+ if(op==='unseal'){unsealPacket(e);return}
+ if(op==='repack'){openedPackets.delete(c);preparePacket();if(!e.detail)$('brief').querySelector('.sealButton').focus({preventScroll:true});return}
  if(op==='begin'){
   if(tour.open)tour.close()
   if(resumeSheet){
    document.body.classList.remove('isBrief')
    render();window.scrollTo(0,0)
   }else go(c,q)
+  const game=document.querySelector('main>.paper')
+  game.classList.add('gameArrive')
+  setTimeout(()=>game.classList.remove('gameArrive'),350)
   return
  }
  if(op==='close'){tour.close();return}
