@@ -433,6 +433,55 @@ body:has(dialog[open]){overflow:hidden}
  .secondAnswer{display:block;padding-left:1.25em}
 }
 
+/* Only the paper scrolls. The controls stay available as longer excerpts wrap. */
+#showcase:has(.tReader){overflow:hidden}
+#showcase .tReader{display:flex;flex-direction:column;max-height:inherit;min-height:0}
+.tReader .tBar,.tReader .tPager{flex:none}
+.tReader #tBody{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b9bba9 transparent;padding-top:9px}
+.tReader #tBody:focus-visible{outline-offset:-2px}
+.pPage .readingPrint p{margin:0;line-break:strict;hanging-punctuation:allow-end}
+.examDetail .readingPrint p+p{margin-top:.2em}
+.examDetail .readingPrint p{font-weight:540}
+#brief .readingPrint p+p,.returnedPage .readingPrint p+p{margin-top:.09em}
+#brief>.pActions{position:sticky;bottom:0;z-index:2;background:linear-gradient(transparent,#f4f6ed 15%,#f4f6ed);padding:10px 2px max(12px,env(safe-area-inset-bottom));margin-top:10px}
+.tReader .examDetail{--fs:clamp(19px,2.21vw,22px);padding-block:clamp(14px,2.5vh,27px) clamp(19px,3.5vh,33px)}
+.tReader .examDetail h3{margin-block:.4em .22em}
+.tReader .examStem{margin-top:.83em}
+@media(min-width:671px) and (max-height:730px){
+ .tReader .examDetail{--fs:clamp(18px,2vw,20px);padding-block:12px 18px}
+ .tReader .examDetail .readingPrint p{line-height:1.55}
+ .tReader .examStem{margin-top:.63em}
+ .tReader .examLines{margin-top:.24em;line-height:1.64}
+}
+@media(max-width:670px){
+ .tReader .examDetail{--fs:clamp(16px,4.46vw,20px);padding-block:13px 18px}
+ .tReader .examDetail .readingPrint p{line-height:1.6}
+ .tReader .examDetail .readingPrint p+p{margin-top:.23em}
+ .tReader .examStem{margin-top:.72em}
+ #brief>.pActions{padding-inline:6px}
+}
+.examLines.shortOptions{display:grid;grid-template-columns:1fr 1fr;gap:.16em .75em}
+.examLines.shortOptions>div{margin:0}
+.examLines.shortOptions>div:last-child{grid-column:1/-1}
+#brief>.pActions{border-radius:15px}
+@media(min-height:750px) and (min-width:961px){
+ #brief>.pActions{background:transparent;position:static}
+}
+@media(max-width:670px){
+ .examLines.shortOptions{font-size:.91em;letter-spacing:-.01em;line-height:1.6;gap:.18em .36em}
+ .examLines.shortOptions .printPair{gap:.3em}
+ .tReader .examDetail:has(.shortOptions) .readingPrint p{line-height:1.5}
+}
+@media(max-width:360px){
+ .examLines.shortOptions{grid-template-columns:1fr;font-size:1em}
+ .tReader .examDetail{--mrg:11px;padding-left:15px;padding-right:8px}
+}
+@media(min-width:671px){
+ .examDetail:has(.shortOptions) .readingPrint p{line-height:1.53}
+ .examDetail:has(.shortOptions) .examStem{margin-top:.55em}
+ .examLines.shortOptions{line-height:1.52}
+}
+
 /* 密封试卷袋。封面与拆封动作沿用同一组纸张和绳扣。 */
 #brief{position:relative;--envHeight:clamp(454px,calc(64.4vh + 45px),621px);--papInk:#173f42}
 .isBrief header{min-height:44px}
@@ -1448,46 +1497,85 @@ const examHeads={
  fiveFlower:['海南·期末','五指山市三年级语文期末试卷'],
  yuhang:['浙江·期末','杭州市余杭区三年级语文期末试卷']
 }
-const intros=[
- '青蛙问小鸟：“你从哪儿来呀？”小鸟回答说：“我从天上来，飞了一百多里，口渴了，下来找点儿水喝。”',
- '树上的叶子一动不动，蝉一声也不叫。……闪电越来越亮，雷声越来越响。',
- '赵州桥非常雄伟。桥长五十多米，有九米多宽，中间行车马，两旁走人。',
- '这么多的白荷花，一朵有一朵的姿势。看看这一朵，很美；看看那一朵，也很美。'
-]
-const wellTalk='青蛙说：“朋友，别说大话了！天不过井口那么大，还用飞那么远吗？”\n小鸟说：“你弄错了。天无边无际，大得很哪！”'
+// A block is a natural paragraph or an excerpt from one. Keep memory blanks out of their own reading.
+const wellQuestion='青蛙问小鸟：“你从哪儿来呀？”'
+const birdTrip='小鸟回答说：“我从天上来，飞了一百多里，口渴了，下来找点儿水喝。”'
+const frogDoubt='青蛙说：“朋友，别说大话了！天不过井口那么大，还用飞那么远吗？”'
+const birdReply='小鸟说：“你弄错了。'+wellSky+'”'
+const invitation='小鸟也笑了，说：“朋友，你是弄错了。'+wellLook+'”'
+const wellStart=[wellLine,wellQuestion,birdTrip]
+const wellTalk=[birdTrip,frogDoubt,birdReply]
+const wellEnd=[birdReply,'青蛙笑了，说：“朋友，我天天坐在井里，一抬头就能看见天。……”',invitation]
+
+const stillLeaves='树上的叶子一动不动，蝉一声也不叫。'
+const suddenWind='忽然一阵大风，吹得树枝乱摆。'
+const thunder='闪电越来越亮，雷声越来越响。'
+const rainStarts='哗，哗，哗，雨下起来了。'
+const rainGrows=lessons[1].qs[5].chunks[0][1].replace(/[{}]/g,'')
+const quietRain='渐渐地，渐渐地，雷声小了，雨声也小了。'
+const brightSky='雨停了。太阳出来了。'+rainbow
+const rainStages=[thunder+'……',rainGrows+'……',brightSky]
+
+const bridgeName='河北省赵县的洨河上，有一座世界闻名的石拱桥，叫安济桥，又叫赵州桥。它是隋朝的石匠李春设计并参加建造的……'
+const bridgeSize='赵州桥非常雄伟。桥长五十多米，有九米多宽，中间行车马，两旁走人。'
+const arches=sideHoles+'平时，河水从大桥洞流过，'+flood
+const archBenefit='这种设计，在建桥史上是一个创举，既减轻了流水对桥身的冲击力，使桥不容易被大水冲毁，又减轻了桥身的重量，节省了石料。'
+const carvings='桥面两侧有石栏，栏板上雕刻着精美的图案……还有的刻着双龙戏珠。'
+const bridgeIntro=[bridgeSize+'……'+sideHoles,pretty+carvings]
+const bridgeGuide=[bridgeSize+'……'+arches,pretty+carvings]
+const bridgeDesign=[bridgeName,'赵州桥非常雄伟。……'+arches]
+
+const byPond='清早，我到公园去玩，一进门就闻到一阵清香。我赶紧往荷花池边跑去。'
+const inBloom='荷花已经开了不少了。'
+const leafScene=inBloom+leafLine+riseLine
+const manyFlowers='这么多的白荷花，一朵有一朵的姿势。看看这一朵，很美；看看那一朵，也很美。'
+const pondIntro=[byPond,inBloom+'……'+riseLine+'……',manyFlowers]
+const petalScene=lessons[3].qs[5].chunks[0][1].replace(/[{}]/g,'')
+const dreamScene='我忽然觉得自己仿佛就是一朵荷花，穿着雪白的衣裳，站在阳光里。……小鱼在脚下游过，告诉我昨夜做的好梦……'
+
+const intros=[wellStart,rainStages,bridgeIntro,pondIntro]
+function readingBlock(paragraphs,dot){
+ const parts=paragraphs.map(text=>{
+  const line=esc(text)
+  return '<p>'+(dot?line.replace(dot,'<span class="inkDot">'+dot+'</span>'):line)+'</p>'
+ })
+ return '<div class="readingPrint">'+parts.join('')+'</div>'
+}
+
+
 const views={points:6,reading:wellTalk,stem:'读一读青蛙和小鸟的对话，完成填空。',lines:['① 青蛙认为天___，<span class="secondAnswer">小鸟认为天___。</span>','② 这个故事告诉我们什么道理？','~']}
 const examItems=[
  [
-  {points:3,reading:wellLine+'\n青蛙问小鸟：“你从哪儿来呀？”',stem:'读短文，填空。',lines:['第_自然段写了青蛙和小鸟所在的位置。','青蛙在__，小鸟在__。']},
+  {points:3,reading:wellStart,stem:'读短文，填空。',lines:['第_自然段写了青蛙和小鸟所在的位置。','青蛙在__，小鸟在__。']},
   {...views,partner:5},
   {ref:2,reading:wellTalk,stem:'用“○”圈出小鸟说的表示“看不到边”的四字词语。'},
-  {ref:2,reading:'小鸟说：“你弄错了。天无边无际，大得很哪！”',stem:'小鸟眼中的天是什么样的？在正确的说法后面打“√”。',lines:['① 天空一直伸向远方，望不到边。（　　）','② 抬头望去，天只有圆圆的一小块。（　　）']},
+  {ref:2,reading:wellTalk,stem:'小鸟眼中的天是什么样的？在正确的说法后面打“√”。',lines:['① 天空一直伸向远方，望不到边。（　　）','② 抬头望去，天只有圆圆的一小块。（　　）']},
   {...views,partner:2},
-  {ref:3,reading:'小鸟也笑了，说：“朋友，你是弄错了。不信，你跳出井来看一看吧。”',stem:'想象一下，青蛙跳出井口后会对小鸟说些什么？',lines:['青蛙说：“______”']}
+  {ref:3,reading:wellEnd,stem:'想象一下，青蛙跳出井口后会对小鸟说些什么？',lines:['青蛙说：“______”']}
  ],
  [
-  {ref:2,reading:'树上的叶子一动不动，蝉一声也不叫。',stem:'回忆课文，把写雷雨前天空的句子补充完整。',lines:['____，黑沉沉地____。']},
-  {points:2,reading:'雨停了。太阳出来了。一条彩虹挂在天空。蝉叫了。蜘蛛又坐在网上。池塘里水满了，青蛙也叫起来了。',stem:'《雷雨》里写到了哪些小动物？请写出它们的名字。',lines:['~']},
-  {ref:1,reading:'忽然一阵大风，吹得树枝乱摆。',stem:'按课文内容填空。',lines:['一只蜘蛛从网上___，逃走了。']},
-  {ref:2,reading:webLine,stem:'加点的“垂”字写出了蜘蛛怎样的动作？请选一选。（　　）',lines:['A. 顺着树干爬下来。','B. 吊着一根丝落下来。','C. 从网上跳下来。'],dot:'垂'},
-  {points:3,reading:'闪电越来越亮，雷声越来越响。……渐渐地，渐渐地，雷声小了，雨声也小了。',stem:'作者是按什么顺序写这场雷雨的？把三个阶段按顺序写在横线上。',lines:['__　→　__　→　__']},
-  {ref:3,reading:'哗，哗，哗，雨下起来了。',stem:'按课文内容补充写雨景的句子。',lines:['雨越下越大。往窗外望去，__，__，都___了。']}
+  {ref:2,reading:['……'+stillLeaves,suddenWind+webLine,thunder],stem:'回忆课文，把写雷雨前天空的句子补充完整。',lines:['____，黑沉沉地____。']},
+  {points:2,reading:[quietRain+'……',brightSky+'蝉叫了。蜘蛛又坐在网上。池塘里水满了，青蛙也叫起来了。'],stem:'《雷雨》里写到了哪些小动物？请写出它们的名字。',lines:['~']},
+  {ref:1,reading:[darkLine+stillLeaves,suddenWind+'……',thunder],stem:'按课文内容填空。',lines:['一只蜘蛛从网上___，逃走了。']},
+  {ref:2,reading:[darkLine+stillLeaves,suddenWind+webLine,thunder],stem:'加点的“垂”字写出了蜘蛛怎样的动作？请选一选。（　　）',lines:['A. 顺着树干爬下来。','B. 吊着一根丝落下来。','C. 从网上跳下来。'],dot:'垂'},
+  {points:3,reading:rainStages,stem:'作者是按什么顺序写这场雷雨的？把三个阶段按顺序写在横线上。',lines:['__　→　__　→　__']},
+  {ref:3,reading:[thunder,rainStarts+'……',quietRain],stem:'按课文内容补充写雨景的句子。',lines:['雨越下越大。往窗外望去，__，__，都___了。']}
  ],
  [
-  {ref:2,reading:intros[2],stem:'根据课文，把下面的赵州桥名片补充完整。',lines:['桥名　赵州桥　　所在地　河北省赵县','别名　___　　　设计者　___']},
-  {ref:1,reading:sideHoles,stem:'读选文，选出赵州桥的样子。（　　）',figure:'bridge'},
-  {ref:2,reading:'平时，河水从大桥洞流过，发大水的时候，河水还可以从四个小桥洞流过。',stem:'用“______”画出写发大水时小桥洞有什么用的部分。'},
-  {ref:2,reading:'这种设计，在建桥史上是一个创举，既减轻了流水对桥身的冲击力，使桥不容易被大水冲毁，又减轻了桥身的重量，节省了石料。',stem:'小桥洞的设计有哪两个好处？请分两点写下来。',lines:['① ______','② ______']},
-  {points:4,reading:'栏板上雕刻着精美的图案。',stem:'按课文填空。',lines:['文中的过渡句是“______”。','前一部分写桥的__，后一部分写桥的__。']},
-  {ref:3,reading:pretty,stem:'如果你是小导游，你会怎样向游客介绍赵州桥？请选择一个特点，举个例子说一说。',lines:['~','~']}
+  {ref:2,reading:[bridgeName,bridgeSize],stem:'根据课文，把下面的赵州桥名片补充完整。',lines:['桥名　赵州桥　　所在地　河北省赵县','别名　___　　　设计者　___']},
+  {ref:1,reading:bridgeDesign,stem:'读选文，选出赵州桥的样子。（　　）',figure:'bridge'},
+  {ref:2,reading:bridgeDesign,stem:'用“______”画出写发大水时小桥洞有什么用的部分。'},
+  {ref:2,reading:['赵州桥非常雄伟。……'+arches+archBenefit,pretty+carvings],stem:'小桥洞的设计有哪两个好处？请分两点写下来。',lines:['① ______','② ______']},
+  {points:4,reading:['赵州桥非常雄伟。……'+arches+archBenefit,'……'+carvings],stem:'按课文填空。',lines:['文中的过渡句是“______”。','前一部分写桥的__，后一部分写桥的__。']},
+  {ref:3,reading:bridgeGuide,stem:'如果你是小导游，你会怎样向游客介绍赵州桥？请选择一个特点，举个例子说一说。',lines:['~','~']}
  ],
  [
-  {ref:2,reading:'清早，我到公园去玩，一进门就闻到一阵清香。我赶紧往荷花池边跑去。',stem:'“我”一进公园，为什么就赶紧往荷花池边跑去？',lines:['~']},
-  {points:3,reading:'荷花已经开了不少了。……白荷花在这些大圆盘之间冒出来。',stem:'把句子和相应的花姿连起来。',figure:'flowers'},
-  {ref:3,reading:'荷花已经开了不少了。',stem:'根据课文补全下列句子。',lines:['荷叶___的，像一个个___的大圆盘。……有的花瓣儿全展开了，露出嫩黄色的___。']},
-  {points:2,reading:riseLine,stem:'句子里的“冒”字写出了什么？（　　）',lines:['A. 花瓣慢慢展开，露出了花心。','B. 白荷花从密密的荷叶间向上长出来。'],dot:'冒'},
-  {ref:2,reading:'我忽然觉得自己仿佛就是一朵荷花，穿着雪白的衣裳，站在阳光里。',stem:'在括号里填序号。哪些是“我”看到的，哪些是“我”想象的？',lines:['① 小鱼告诉我好梦','② 荷叶挨挨挤挤','③ 花瓣儿全展开了','④ 我变成一朵荷花','看到的（　 　）　　想象的（　 　）']},
-  {ref:3,reading:'这么多的白荷花，一朵有一朵的姿势。',stem:'按课文描写的顺序，补全三种荷花的样子。',lines:['有的______。','有的______，露出嫩黄色的小莲蓬。','有的还是___，看起来饱胀得马上要破裂似的。']}
+  {ref:2,reading:[byPond,leafScene],stem:'“我”一进公园，为什么就赶紧往荷花池边跑去？',lines:['~']},
+  {points:3,reading:[inBloom+'……'+riseLine+petalScene,manyFlowers],stem:'把句子和相应的花姿连起来。',figure:'flowers'},
+  {ref:3,reading:pondIntro,stem:'根据课文补全下列句子。',lines:['荷叶___的，像一个个___的大圆盘。……有的花瓣儿全展开了，露出嫩黄色的___。']},
+  {points:2,reading:[byPond,leafScene+flowerLines[0]+'……',manyFlowers],stem:'句子里的“冒”字写出了什么？（　　）',lines:['A. 花瓣慢慢展开，露出了花心。','B. 白荷花从密密的荷叶间向上长出来。'],dot:'冒'},
+  {ref:2,paired:true,reading:[inBloom+leafLine+'……'+flowerLines[1]+'……',manyFlowers+'……',dreamScene],stem:'在括号里填序号。哪些是“我”看到的，哪些是“我”想象的？',lines:['① 小鱼告诉我好梦','② 荷叶挨挨挤挤','③ 花瓣儿全展开了','④ 我变成一朵荷花','看到的（　 　）　　想象的（　 　）']},
+  {ref:3,reading:[leafScene+'……',manyFlowers],stem:'按课文描写的顺序，补全三种荷花的样子。',lines:['有的______。','有的______，露出嫩黄色的小莲蓬。','有的还是___，看起来饱胀得马上要破裂似的。']}
  ]
 ]
 const paperFittings=`<span class="pMargin" aria-hidden="true"><i></i>密<i></i>封<i></i>线<i></i></span>
@@ -1514,14 +1602,13 @@ function printFigure(kind){
  return ''
 }
 function printExam(i){
- const {reading,stem,lines=[],dot,figure,partner}=examItems[c][i]
+ const {reading,stem,lines=[],dot,figure,partner,paired}=examItems[c][i]
  const key=papers[c].rows[i][3]
  const title=key?examHeads[key][1]:papers[c].grade+'语文同步练习卷'
- const pieces=reading.split('\n').map(t=>`<p>${dot?t.replace(dot,'<span class="inkDot">'+dot+'</span>'):t}</p>`).join('')
  return `<article class="pPage examDetail">${paperFittings}<h2>${title}</h2>
- <h3>${lessons[c].title}（节选）</h3><div class="readingPrint">${pieces}</div>
+ <h3>${lessons[c].title}（节选）</h3>${readingBlock(reading,dot)}
  <div class="examStem"><span class="examNo">${i+1}．</span>${originTag(i)}${stem}${scoreLabel(i)}</div>
- <div class="examLines${partner?(partner===5?" focusOne":" focusTwo"):""}">${lines.map(inkLine).join('')}${printFigure(figure)}</div></article>`
+ <div class="examLines${paired?" shortOptions":""}${partner?(partner===5?" focusOne":" focusTwo"):""}">${lines.map(inkLine).join('')}${printFigure(figure)}</div></article>`
 }
 
 // Separately track the opening ceremony. It never changes saved exercise state.
@@ -1626,7 +1713,7 @@ function unsealPacket(e){
 
 Object.assign(shapes,{startTour:'M5 3L20 12 5 21Z',pauseTour:'M8 5v14M16 5v14',chev:'M9 6l6 6-6 6',smallPaper:'M5 3h11l3 3v15H5zM9 8h4m-4 4h6m-6 4h4'})
 const tour=$('showcase')
-let pageIndex=0, moving=false, tourTimer=0, resumeSheet=false
+let pageIndex=0, moving=false, tourTimer=0, scrollTimer=0, resumeSheet=false
 const blankText=t=>t.replace(/_([，。、”？]?)/g,'<span class="nobreak"><span class="pBlank" aria-label="空格"></span>$1</span>')
 const startText=()=>resumeSheet?'回到第 '+(q+1)+' 题':doneCount(c)===6?'回顾练习':doneCount(c)?'继续第 '+(q+1)+' 题':'开启挑战'
 function openSheet(j,back=false){
@@ -1652,7 +1739,7 @@ function renderOverview(){
  $('brief').innerHTML=`<div class="pPage pOverview">${paperFittings}
  <h2 id="pTitle">${grade}语文课内阅读练习卷</h2>
  <h3>${lessons[c].title}（节选）</h3>
- <div class="readingPrint"><p>${intros[c]}</p></div>
+ ${readingBlock(intros[c])}
  <div class="pRows">${rows.map(([prompt],i)=>`<button class="pItem" type="button" data-paper="show-${i}" aria-haspopup="dialog">
  <span class="pNum">${i+1}.</span><span class="pPrompt">${originTag(i)}${blankText(prompt)}${scoreLabel(i,true)}</span>${ic('chev')}</button>`).join('')}</div>
  <div class="pNote">${doneCount(c)===6?`<button class="challengeCopy" data-paper="play">${ic('startTour')}逐题演示</button>`:'<span class="challengeCopy">6 道题，变成 3 关游戏！</span>'}<button class="sealAgain" data-paper="repack">${ic('again')}再拆一次</button><button data-paper="sources">${ic('smallPaper')}真题出处</button></div>
@@ -1677,17 +1764,29 @@ function miniature(i){
 }
 
 let gameSide=false
+function readingTime(){
+ const chars=examItems[c][pageIndex].reading.join('').length
+ return Math.min(15500,Math.max(9000,Math.round(chars/10)*800+4000))
+}
 function setMoving(on){
  clearTimeout(tourTimer)
+ clearTimeout(scrollTimer)
  moving=on&&!document.hidden
  const control=$('tAuto')
  if(!control)return
  control.innerHTML=moving?ic('pauseTour')+'暂停':ic('startTour')+(pageIndex===5&&gameSide?'重播':'自动播放')
- if(moving)tourTimer=setTimeout(()=>{
+ if(!moving)return
+ const delay=gameSide?4500:readingTime()
+ if(!gameSide)scrollTimer=setTimeout(()=>{
+  const paper=$('tBody')
+  if(!tour.open||!paper||paper.scrollHeight<=paper.clientHeight+1)return
+  paper.scrollTo({top:paper.scrollHeight,behavior:stillPaper.matches?'instant':'smooth'})
+ },delay*.61)
+ tourTimer=setTimeout(()=>{
   if(!tour.open||!$('tBody'))return
   if(gameSide)showPage(pageIndex+1,true)
   else changeSide(true,true)
- },gameSide?4500:6500)
+ },delay)
 }
 function changeSide(game,auto=false){
  const i=pageIndex
@@ -1707,7 +1806,7 @@ function showPage(i,auto=false){
   tour.innerHTML=`<div class="tourInner tReader"><div class="tBar">
   <b id="tKind"></b><span id="tAt"></span><div id="tStops">${papers[c].rows.map((_,k)=>`<button data-paper="show-${k}" aria-label="看第${k+1}题"><i></i></button>`).join('')}</div>
   <button id="tAuto" data-paper="auto"></button><button data-paper="close" class="tDismiss" aria-label="返回小卷">${ic('close')}</button></div>
-  <div id="tBody" aria-live="polite"></div>
+  <div id="tBody" tabindex="0" aria-label="试卷与闯关演示" aria-live="polite"></div>
   <div class="tPager"><button data-paper="before">${ic('prev')}上一题</button>
   <button id="turnPage" data-paper="flip"></button><button data-paper="after"></button>
   <button class="pBegin" data-paper="begin">${startText()}${ic('next')}</button></div></div>`
@@ -1767,8 +1866,12 @@ function paperAction(e){
 $('brief').addEventListener('click',paperAction)
 $('sheetbtn').addEventListener('click',()=>openSheet(c,true))
 $('sheetbtn').innerHTML=ic('smallPaper')+'考点小卷'
+// Let a child finish reading at their own pace when they scroll the paper.
+for(const type of ['wheel','touchmove','keydown'])tour.addEventListener(type,e=>{
+ if(moving&&!gameSide&&e.target.closest('#tBody')&&(type!=='keydown'||['ArrowUp','ArrowDown','PageUp','PageDown','Home','End'].includes(e.key)))setMoving(false)
+},{passive:true})
 tour.addEventListener('click',e=>{if(e.target===tour)tour.close();else paperAction(e)})
-tour.addEventListener('close',()=>{if(!tour.open){clearTimeout(tourTimer);moving=false;tour.replaceChildren()}})
+tour.addEventListener('close',()=>{if(!tour.open){clearTimeout(tourTimer);clearTimeout(scrollTimer);moving=false;tour.replaceChildren()}})
 tour.addEventListener('keydown',e=>{
  if(!$('tBody'))return
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
@@ -2016,7 +2119,7 @@ function showMarked(j,preview=false){
  <button type="button" class="closeReport" data-grade="close" aria-label="关闭批改卷" autofocus>${ic('close')}</button>
  <h2>${paper.grade}语文课内阅读练习卷</h2>
  <h3>${course.title}（节选）</h3>
- <div class="readingPrint"><p>${intros[j]}</p></div>
+ ${readingBlock(intros[j])}
  <div id="redRows">${paper.rows.map((_,i)=>correctedRow(j,i,preview)).join('')}</div>
  <div class="teacherFoot">
  <div><b>${preview?'批改样卷 · 不计入练习进度':'《'+course.title+'》三关都闯过啦！'}</b>
@@ -2099,6 +2202,9 @@ markBox.addEventListener('close',()=>{if(!markBox.open){clearTimeout(markTimer);
 $('gridbtn').innerHTML=ic('list')+'题目一览'
 const sampleId=Number(new URLSearchParams(location.search).get('paperDemo'))-1
 const demoSheet=Number.isInteger(sampleId)&&sampleId>=0&&sampleId<lessons.length
-openSheet(demoSheet?sampleId:0)
+const example=new URLSearchParams(location.search).get('exam')?.match(/^([1-4])-([1-6])$/)
+if(example&&!demoSheet)openedPackets.add(Number(example[1])-1)
+openSheet(demoSheet?sampleId:example?Number(example[1])-1:0)
 if(demoSheet)showMarked(sampleId,true)
+else if(example){showPage(Number(example[2])-1);tour.showModal()}
 </script></body></html>
