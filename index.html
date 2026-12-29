@@ -138,58 +138,15 @@ dialog{background:var(--paper);border:none;border-radius:25px;padding:0;color:va
 @media(max-width:670px){.quote.example{padding-top:9px}.exampleTop small{font-size:15px}.listen{min-height:42px;font-size:14px;min-width:111px}}
 
 .memo .verse .exampleTop{margin-bottom:5px}.memo .verse .exampleTop small{color:#88642a;margin:0}
-
-/* 课前小卷 */
 #brief,#sheetbtn,.isBrief main>#path,.isBrief main>.paper{display:none}
 body:not(.isBrief) #sheetbtn{display:inline-flex}
 .isBrief #brief{display:block}
-#brief,#showcase{--navy:#203e60;--gridpaper:linear-gradient(90deg,#507e9e09 1px,transparent 1px) 0 0/23px 23px,linear-gradient(#507e9e09 1px,transparent 1px) 0 0/23px 23px,#fffefa;--rust:#b44429}
-#brief{padding:10px 13px 14px 10px;background:#edcf93;border-radius:14px 19px 15px 16px;box-shadow:inset 0 0 0 1px #c7a16b6b,0 5px 0 #cdac70,0 12px 20px #5b59291c;position:relative;margin:0 2px 0 0}
-.pPage{--rail:clamp(34px,3.6vw,46px);--col:29%;background:var(--gridpaper);padding:0 clamp(22px,2.8vw,38px) clamp(17px,2.5vh,26px) calc(var(--rail) + clamp(16px,1.9vw,25px));border-radius:6px 9px 8px 6px;position:relative;box-shadow:2px 3px #e8deca,4px 6px #fffcf2,1px 6px 10px #82673060;color:var(--navy)}
-.pMargin{width:var(--rail);border-right:1.5px dashed #df9b87;position:absolute;left:0;top:0;bottom:0;color:#a26b60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10%;font-size:13px;font-weight:600}
-.pMargin i{position:absolute;left:50%;width:12px;height:12px;border-radius:50%;transform:translateX(-50%);background:#ebcf9b;box-shadow:inset 0 2px 3px #8a6c42a6}
-.pMargin i:first-child{top:16%}.pMargin i:nth-child(2){bottom:16%}.pMargin i:nth-child(3){display:none}
-.pClip{position:absolute;top:-17px;left:calc(var(--rail) - 17px);width:34px;transform:rotate(13deg);filter:drop-shadow(1px 2px 1px #78521433)}
-.pHeading{position:relative;padding:clamp(15px,2.3vh,28px) 24% clamp(11px,1.9vh,23px) 0}
-.pGrade{font-size:15px;color:#547085;font-weight:700;letter-spacing:.06em}
-.pGrade i{border-left:1px solid #95a9ae;margin:0 7px}
-.pHeading h2{font-size:clamp(30px,3.1vw,41px);font-weight:850;line-height:1.35;letter-spacing:.02em;margin:3px 0 5px -.46em}
-.pHeading em{font-style:normal;position:relative;isolation:isolate;display:inline-block}
-.pHeading em:before{content:'';background:#ffe481;position:absolute;bottom:9%;left:0;width:94%;height:33%;z-index:-1;clip-path:polygon(1% 18%,98% 0,96% 45%,100% 80%,0 98%,3% 53%)}
-.pHeading p{font-size:clamp(16px,1.44vw,19px);font-weight:620;color:#345d68}
-.pArt{position:absolute;width:24%;height:100%;right:1%;bottom:3%;pointer-events:none}
-.pArt>svg{width:100%;height:100%;position:absolute;inset:0;filter:drop-shadow(0 3px 0 #836f391e)}
-.pFrog,.pBird,.pScenery{position:absolute;display:flex;align-items:end;justify-content:center}
-.pFrog{left:10%;width:50%;height:70%;bottom:28%;transform:rotate(-7deg)}
-.pBird{right:8%;bottom:30%;width:42%;height:68%;transform:rotate(7deg)}
-.pArt div svg{width:100%;max-height:100%}
-.pScenery{inset:20% 12% 22%;border-radius:48% 52% 13% 12% / 85% 85% 15% 15%;overflow:hidden}
-.pScenery svg{height:100%}
-.pLabels,.pItem{display:grid;align-items:center;width:100%;justify-content:initial;grid-template-columns:37px minmax(0,1fr) 62px var(--col);gap:0;text-align:left}
-.pLabels{background:#e7f2f3;color:#244966;border-bottom:1.5px solid #7397a5;border-top:2px solid #436a85;min-height:39px;font-size:16px;font-weight:750;letter-spacing:.045em}
-.pLabels span:first-child{grid-column:2/4}.pLabels span+span{padding-left:19px;color:#136857}
-.pItem{border-radius:0;min-height:clamp(51px,7.05vh,69px);border-bottom:1px dashed #c1d1d3;padding:7px 0;font-weight:600;line-height:1.45}
-.pItem:last-child{border-bottom:1.5px solid #8fa9b5}
-.pNum{justify-self:center;font-size:16px;font-weight:750;color:#496c88;background:#eef4f6;border-radius:50%;display:grid;place-items:center;width:26px;height:26px;margin-right:5px}
-.pPrompt,.tSheet div{font:600 clamp(19px,1.74vw,24px)/1.45 var(--kai);text-wrap:pretty}
-.pBlank{display:inline-block;width:2.3em;margin:0 .1em;border-bottom:1.5px solid currentColor}
-.pProof{display:grid;justify-items:start}
-.pProof b,.pNote b{display:inline-block;border:1.5px solid #db6b51;border-radius:4px;transform:rotate(-5deg);color:var(--rust);line-height:1.23;padding:1px 4px;font-weight:750;letter-spacing:.05em;font-size:14px;background:#fff8f2}
-.pHow{display:flex;gap:9px;align-items:center;color:#076b5c;border-left:1px solid #c6dada;padding:4px 0 4px 17px;line-height:1.35;font-size:clamp(16px,1.45vw,19px);font-weight:690}
-.pHow .i:last-child{margin-left:auto;color:#609787;width:18px;height:18px}
-.pNote,.pNote button,.pActions,.tTop,.tPager,.tBar,#tStops,.tExample h3{display:flex;align-items:center;justify-content:space-between}
-.pNote{gap:6px;margin:4px 0 9px;color:#536778;font-size:14px;font-weight:550}
-.pNote b{font-size:12px;transform:none;margin-right:4px}
-.pNote button{font-size:14px;min-height:39px;gap:4px;white-space:nowrap;color:#416782}
-.pNote button svg{width:17px}
 .pActions{gap:17px;justify-content:center}
 .pBegin,.pPlay{border-radius:15px;gap:10px;min-height:52px;padding:8px 25px;font-weight:780;font-size:19px;white-space:nowrap;letter-spacing:.03em}
 .pPlay{border:1.5px solid #8abeb3;color:#126c60;background:#f3fcf7;box-shadow:0 4px #c8e5da}
 .pBegin{background:#ffdb61;color:#233b54;border:1px solid #eab53b;box-shadow:0 4px #d99b33;min-width:225px;font-size:21px}
 .pPlay svg{fill:currentColor;width:16px}.pBegin svg{width:23px;height:23px}
-@media(hover:hover){.pItem:hover{background:#fff6d9}.pItem:hover .pHow svg:last-child{transform:translateX(2px)}.pBegin:hover{background:#ffce33}.pPlay:hover,.tPager button:hover:not(:disabled),.tTop button:hover{background:#e1f4e9}.pNote button:hover{text-decoration:underline}}
 body:has(dialog[open]){overflow:hidden}
-#showcase{width:min(620px,94vw);max-height:94dvh;overscroll-behavior:contain;background:#fffcf5}
 .tourInner{padding:18px 24px 24px}
 .tTop{font-size:21px;color:var(--navy);margin-left:-.45em}
 .tTop button,.tPager button,#tAuto{min-height:40px;padding:0 10px;gap:6px;color:#146b5e}
@@ -201,11 +158,8 @@ body:has(dialog[open]){overflow:hidden}
 #tStops [aria-current="step"] i{background:#138475}
 #tAuto{min-width:100px;font-size:14px;justify-content:flex-end;padding-right:1px}
 #tAuto svg{width:15px;fill:currentColor}
-.tSheet{padding:15px 18px 24px;background:var(--gridpaper);border:1px solid #d2dfdf;box-shadow:0 3px #dfebea;border-radius:10px;position:relative}
-.tSheet small,.tRefs small{display:block;color:#9a4a2a;font-weight:690;font-size:15px;margin-bottom:5px}
-.tSheet div{font-size:24px;color:var(--navy)}
+.tRefs small{display:block;color:#9a4a2a;font-weight:690;font-size:15px;margin-bottom:5px}
 .tExample{margin-top:9px;border:1px solid #cfe3d8;background:#eaf7ee;position:relative;padding:20px 18px 15px;border-radius:14px}
-.tArrow{display:grid;place-items:center;position:absolute;top:-26px;left:calc(50% - 19px);width:38px;height:38px;background:#ffda62;color:#2f5359;border-radius:50%;border:3px solid #fffefa;transform:rotate(90deg)}
 .tExample h3{justify-content:start;gap:8px;color:#096857;font-size:19px}.tExample p,.tRefs p{margin:6px 0 12px;font-size:17px;line-height:1.55;color:#315954;text-wrap:pretty}
 .tStage{min-height:130px;display:grid;align-items:center;text-align:center;font-size:16px;font-weight:650;line-height:1.4}
 .tStage svg{display:block;max-height:144px;max-width:100%;border-radius:11px}
@@ -224,89 +178,260 @@ body:has(dialog[open]){overflow:hidden}
 .tSort>div:first-child span{background:#f6fdf7;border:1px dashed #7baa9d;color:#356c64;min-width:24%}
 .tSort>div+div span{background:#fff4cc;border-color:#efcb69}
 .tWords{font:600 21px/1.5 var(--kai);text-align:left}.tWords span{display:inline-block;padding:5px 3px;margin:2px}
-.tWords span:first-child{position:relative}.tWords span:first-child:before{content:"";display:block;position:absolute;bottom:calc(100% + 2px);left:30%;height:4px;width:30px;background:#e8b141;border-radius:50%}
 .tCamera{position:relative;max-width:325px;margin:auto}
 .tCamera i{position:absolute;top:30%;left:42%;width:18%;aspect-ratio:1;border-radius:6px;border:3px solid white;box-shadow:0 0 0 1px #3457,0 0 0 80vmax #142f4f2b}
 .tCamera{overflow:hidden;border-radius:12px}
 .tSay svg,.tMemo svg{width:36%;flex-shrink:0}
 .tSay span{background:white;border-radius:16px 16px 16px 0;padding:16px}
 .tMemo div{font:600 19px/1.5 var(--kai);text-align:left}.tMemo i{background:#f9d56e;border-radius:6px;display:inline-block;min-width:42px;text-align:center}
-.tPager{padding:5px 0 9px}.tPager button{min-height:44px}
 .tRefs a{display:flex;flex-direction:column;padding:14px;border-radius:14px;background:#ecf6ef;color:#235f56;text-decoration:none;margin:10px 0;font-size:17px}
 .tRefs span,.tRefs p:last-of-type{font-size:14px;color:#566d67}
 .tRefs p{margin:14px 0}.tRefs .pPlay{width:100%;font-size:17px;min-height:43px}
 @media(prefers-reduced-motion:no-preference){
- .pPage,.tPage{animation:pOpen .28s ease-out both}.pProof b{animation:pStamp .32s .15s ease-out backwards}
+ .pPage,.tExample{animation:pOpen .23s ease-out both}
  .tPictures span,.tChoices span,.tMatch>div,.tSort>div,.tSay span,.tMemo div,.tWords span{animation:pOpen .38s .17s ease-out backwards}
  .tPictures span:nth-child(2),.tChoices span:nth-child(2),.tMatch>div:last-child,.tSort>div:last-child{animation-delay:.36s}
  .tPictures span:nth-child(3),.tChoices span:nth-child(3){animation-delay:.52s}
  .tCamera i{animation:viewSweep 3s ease-in-out infinite alternate}
  @keyframes viewSweep{from{transform:translateX(-145%)}to{transform:translateX(145%)}}
  @keyframes pOpen{from{transform:translateY(7px);opacity:.1}to{opacity:1;transform:none}}
- @keyframes pStamp{0%{transform:scale(1.5) rotate(-12deg);opacity:0}75%{transform:scale(.94) rotate(-5deg)}}
 }
-
 .tPictures span{flex:1 1 0;max-width:217px}.tPictures span svg{display:block;width:100%;height:auto}
-.tPictures:has(span:nth-child(3)) span svg{height:auto}
 .tCamera{width:100%}.tCamera>svg{width:100%}
-.tWords span:first-child:before{display:none}
 .tMemo:has(.tPetals){flex-direction:column;gap:4px}.tPetals{display:flex;gap:6px;justify-content:center;width:100%}.tPetals svg{width:30%;max-height:68px}
 .tWords .tClue{font-family:inherit;letter-spacing:.1em;color:#826334;background:#fff1c2}
 
-@media(min-width:671px) and (max-height:760px){
- .pHeading{padding-block:11px 10px}.pHeading h2{font-size:30px;margin-block:2px 3px}.pLabels{min-height:34px}.pItem{min-height:46px;padding-block:5px}.pNote{margin:2px 0 5px}.pBegin,.pPlay{min-height:46px}.pPage{padding-bottom:14px}
- .tStage{min-height:102px}.tStage svg{max-height:112px}
+/* 试卷与闯关演示共用文具与排版 */
+#brief,#showcase{--inkBlack:#1c1a19;--redInk:#c92920;--copper:#99634b;--navy:#1e3e3d;--writing:"Kaiti SC",STKaiti,KaiTi,"Songti SC",SimSun,serif}
+#brief{padding:0 5px 0 2px}
+.pPage{--mrg:clamp(36px,4.4vw,54px);--inset:clamp(21px,2.85vw,42px);--fs:clamp(18px,1.61vw,22px);background:linear-gradient(50deg,#fffcf7,white 12% 86%,#fffcf8);color:var(--inkBlack);font-family:var(--writing);padding:clamp(18px,2.7vh,28px) var(--inset) 14px calc(var(--mrg) + var(--inset)*.56);position:relative;font-size:var(--fs);font-weight:570;isolation:isolate;border:1px solid #ddd5cb;border-radius:2px;box-shadow:2px 3px 0 #f9f4ec,3px 4px 0 #d9cebd,5px 6px 0 #f3ece0,6px 7px 0 #dbcfbd,2px 11px 19px #3528151a}
+.pPage:after{content:"";position:absolute;bottom:-1px;right:-1px;width:44px;aspect-ratio:1;clip-path:polygon(100% 0,100% 100%,0 100%);background:linear-gradient(135deg,#fff8ec 48%,#e9d7bf 69%,#c6b199 70%,#f6efde 73%);z-index:-1}
+.pClip{position:absolute;top:-13px;left:calc(var(--mrg) + 6%);height:66px;transform:rotate(-31deg);opacity:.9;filter:drop-shadow(1px 1px 0 #53260117)}
+.pMargin{position:absolute;left:0;top:17%;bottom:8%;width:var(--mrg);display:flex;flex-direction:column;align-items:center;color:#975f45;font:600 16px/1.5 var(--writing);gap:13px}
+.pMargin i{height:0;flex:1;border-left:1.5px dashed #b48a74}
+.pPage h2{font:820 clamp(24px,2.25vw,31px)/1.4 "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.045em;text-align:center;border-bottom:5px double var(--copper);padding-bottom:clamp(10px,1.55vh,17px);color:#171717}
+.pPage h3{text-align:center;letter-spacing:.065em;font:700 1.14em/1.4 var(--writing);margin:.38em 0 .18em}
+.readingPrint p{line-height:1.61;text-indent:2em;letter-spacing:.022em;text-align:justify;font-weight:560}
+.pBlank{display:inline-block;vertical-align:baseline;max-width:100%;width:calc(var(--units,1)*1.55em + .66em);border-bottom:1.5px solid #1b1b1b;margin:0 .11em}
+.pRegion,.pLocal,.pScore{display:inline;white-space:nowrap;color:var(--redInk);font-family:var(--writing);font-weight:660;letter-spacing:.005em}
+.pLocal{color:#665749;font-weight:570}
+.pScore.est{color:#865444;font-size:.91em;font-weight:580}
+.pRows{margin:clamp(7px,1vh,13px) 0}
+.pItem{font:570 1em/1.5 var(--writing);min-height:clamp(44px,6.25vh,61px);border-radius:5px;width:100%;display:flex;justify-content:start;text-align:left;gap:0;padding:5px 0;position:relative}
+.pNum{font-variant-numeric:tabular-nums;min-width:1.13em;align-self:center;font-family:"Times New Roman",var(--writing);text-align:right;font-weight:540}
+.pPrompt{flex:1;min-width:0;letter-spacing:.01em}
+.pItem>.i{color:#997e6a;flex:none;width:16px;height:16px;margin-left:4px}
+.pActions{display:flex;align-items:center}
+.pNote,.tBar,.tPager,.tTop,#tStops,.tExample h3{display:flex;align-items:center;justify-content:space-between}
+.pNote{font:500 14px/1.5 "PingFang SC","Microsoft YaHei",sans-serif;border-top:1px solid #ddcec2;padding-top:6px;color:#6a5c51;margin-right:14px;gap:8px}
+.pNote button{color:#684f3d;font-weight:600;white-space:nowrap;min-height:36px;gap:5px;padding:0 5px}
+.pNote .i{width:17px}
+#brief>.pActions{margin-top:23px}
+@media(hover:hover){.pItem:hover{background:#fff4d5}.pItem:hover .i{color:var(--redInk);transform:translateX(2px)}.pNote button:hover{text-decoration:underline}.pPlay:hover,#turnPage:hover,.tTop button:hover{background:#dff4ea}.pBegin:hover{background:#ffce33}}
+#showcase{width:min(918px,95vw);background:#f7f3eb;border-radius:17px;max-height:96dvh;padding:0;overscroll-behavior:contain}
+#showcase:has(.tRefs){width:min(610px,94vw);background:#fffefa}
+#showcase::backdrop{background:#162f29a8;backdrop-filter:blur(5px)}
+.tReader{padding:9px 22px 16px}
+.tBar{margin:0 0 9px;gap:16px;color:#485c59;font-weight:620}
+#tKind{font-size:17px;color:#684c38;white-space:nowrap}
+#tAt{white-space:nowrap}
+#tAuto{min-width:87px;white-space:nowrap}
+.tDismiss{border-radius:50%;width:36px;height:36px;color:#3c574f;background:#e7e7dc}
+.tDismiss:hover{background:#daddca}
+#tBody{padding:6px 6px 9px 0}
+.examDetail{--mrg:clamp(40px,5vw,57px);--fs:clamp(19px,2.36vw,23px);padding-block:clamp(19px,3.4vh,37px) clamp(27px,4.4vh,45px);min-height:clamp(363px,52vh,475px)}
+.examDetail h2{font-size:clamp(23px,2.9vw,32px)}
+.examDetail h3{margin-top:.55em;margin-bottom:.32em}
+.examDetail .readingPrint p{line-height:1.69}
+.inkDot{text-emphasis:filled dot;text-emphasis-position:under;-webkit-text-emphasis:filled dot;-webkit-text-emphasis-position:under}
+.examStem{font:530 .98em/1.67 "PingFang SC","Microsoft YaHei",sans-serif;margin-top:1.04em;letter-spacing:.005em}
+.examNo{font-family:"Times New Roman",var(--writing);font-size:1.06em}
+.examStem .pRegion,.examStem .pLocal{margin-left:-.49em}
+.examStem .pScore,.examStem .pRegion{font-size:1.07em}
+.examStem .est{font-size:.97em}
+.examLines{padding-inline:1.28em .3em;line-height:1.82;font-size:1em;margin-top:.39em}
+.examLines>div+div{margin-top:.15em}
+.ruleLine{height:1.55em;border-bottom:1.6px solid #26241d;margin-right:6%}
+.flowerPrint{display:flex;align-items:center;justify-content:space-between;gap:1.2em;margin:0 auto;max-width:24em}
+.flowerPrint span{display:flex;align-items:center;justify-content:space-between;gap:.4em}
+.flowerPrint>div:first-child span:after,.flowerPrint>div+div span:before{content:"";border-radius:50%;width:6px;height:6px;background:currentColor}
+.bridgePrint{display:flex;gap:6%;text-align:center;margin-top:.7em}
+.bridgePrint div{flex:1;min-width:0}
+.bridgePrint svg{width:100%;display:block}
+.tPager{gap:8px;padding:11px 0 0;justify-content:space-between}
+.tPager button{min-height:44px;font-size:17px;white-space:nowrap;color:#185f53}
+.tPager #turnPage{border:1.5px solid #87b9ac;background:#f0fbf5;padding-inline:18px}
+.tPager .pBegin{font-size:18px;min-width:161px;min-height:44px;color:#203746}
+#showcase .tExample{background:#edf9f1;min-height:clamp(363px,52vh,475px);margin:0;display:flex;align-items:center;justify-content:center;gap:8px;flex-direction:column;padding:clamp(24px,4vh,48px) 6%}
+#showcase .tExample h3{font-size:25px;gap:10px}
+#showcase .tExample p{font-size:20px;text-align:center;max-width:29em}
+#showcase .tStage{width:min(100%,565px);font-size:18px}
+.tRefs small{display:block;color:#9a4a2a;font-weight:650;margin-bottom:5px}
+@media(max-height:740px) and (min-width:671px){
+ .pPage{--fs:clamp(17px,1.62vw,20px);padding-block:14px 9px}
+ .pPage h2{font-size:25px;padding-bottom:7px}.pClip{height:56px}
+ .pItem{min-height:42px;padding-block:4px}.pNote{padding-top:3px}
+ .pPage h3{margin-block:.34em .18em}.pRows{margin-block:5px}
+ #brief>.pActions{margin-top:19px}
+ .pActions button{min-height:45px}
+ .tReader{padding-block:6px 13px}.tBar{margin-bottom:4px}
+ .examDetail{--fs:clamp(18px,2.1vw,21px);padding-block:16px 27px}
+ .examDetail .readingPrint p{line-height:1.55}.examStem{margin-top:.8em}
 }
-@media(max-width:960px){
- .pArt{bottom:1%}.pPage{--rail:33px}.pItem{min-height:53px}.pHow{gap:7px;padding-left:11px}
- .pLabels span+span{padding-left:12px}
+@media(max-width:1070px) and (min-width:961px),(max-width:785px) and (min-width:671px){
+ .pPage{--inset:20px;--mrg:32px}.pClip{left:6%;height:53px}.pPage h2{font-size:24px}.pOverview{--fs:18px}.pItem{min-height:46px}
 }
+
+
+.examLines .printPair{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:1.9em}
+.examLines.focusOne>div:first-child,.examLines.focusTwo>div:nth-child(2){position:relative}
+.examLines.focusOne>div:first-child:before,.examLines.focusTwo>div:nth-child(2):before{content:'';position:absolute;height:.9em;width:.9em;border-radius:50%;top:.47em;left:.056em;background:#ffe48c;z-index:-1;transform:rotate(-7deg) scale(1.3)}
+.examStem,.readingPrint p,.pPrompt,.examLines>div{text-wrap:pretty}
+.tReader .tPager #turnPage:hover{background:#dff4ea}
+
 @media(max-width:670px){
  body:not(.isBrief) .brand{font-size:17px;gap:4px;letter-spacing:0}
  body:not(.isBrief) .tools{gap:6px}
  body:not(.isBrief) .tools button{padding:8px 7px;gap:3px;font-size:13px}
- #brief{padding:6px 8px 10px 5px;border-radius:10px;margin:0;box-shadow:0 3px #d5ae70,0 7px 15px #61471815}
- .pPage{padding:0 10px 14px 13px;--col:30%;box-shadow:2px 4px #f2e9d6;--rail:7px}
- .pMargin{font-size:0;border-width:1px}.pMargin i{display:none}
- .pClip{width:19px;left:5px;top:-10px}
- .pHeading{padding:13px 0 11px 4px}
- .pHeading h2{font-size:clamp(22px,5.95vw,28px);line-height:1.35;margin-block:4px}
- .pGrade{font-size:12px;margin-left:9px}
- .pHeading p{font-size:clamp(13px,3.6vw,16px);line-height:1.5;text-wrap:pretty}
- .pArt{height:auto;aspect-ratio:210/126;width:24%;right:0;bottom:auto;top:7px}
- .pLabels,.pItem{grid-template-columns:23px minmax(0,1fr) 36px var(--col)}
- .pLabels{min-height:33px;font-size:13px;letter-spacing:0}.pLabels span+span{padding-left:6px}
- .pItem{padding:7px 0;min-height:clamp(51px,6.8vh,65px);align-items:center}
- .pNum{font-size:12px;width:19px;height:19px;margin-right:3px}
- .pPrompt{font-size:clamp(16px,4.23vw,19px);line-height:1.32}
- .pHow{gap:0;font-size:clamp(13px,3.44vw,15px);padding:5px 0 5px 6px}
- .pHow .i:first-child{display:none}.pHow .i:last-child{width:13px;height:13px}
- .pProof b,.pNote b{font-size:11px;padding:1px 2px;letter-spacing:0;border-width:1px}
- .pNote{font-size:12px;line-height:1.35;margin-block:4px 7px}
- .pNote button{font-size:12px;gap:1px;min-height:38px}.pNote button svg{width:15px}
- .pActions{gap:10px}.pBegin,.pPlay{min-width:0;min-height:46px;padding:6px 8px;font-size:16px;flex:1;gap:5px;border-radius:12px}
+ #brief{padding:0 4px 0 0}
+ .pPage{--fs:clamp(16px,4.25vw,19px);--mrg:15px;--inset:11px;padding:16px var(--inset) 8px calc(var(--mrg) + 5px)}
+ .pMargin{font-size:10px;gap:8px;bottom:10%;top:16%}
+ .pPage:after{width:27px}
+ .pPage h2{font-size:clamp(17px,4.6vw,23px);padding-bottom:8px;letter-spacing:.015em;border-width:4px}
+ .pPage h3{font-size:1.07em;margin-block:.38em .18em}
+ .readingPrint p{line-height:1.53;letter-spacing:0}
+ .pClip{height:37px;left:4%;top:-8px}
+ .pRows{margin-block:7px}
+ .pItem{min-height:47px;line-height:1.42;padding:6px 0}
+ .pNum{min-width:.98em;align-self:start;text-align:left}
+ .pPrompt{letter-spacing:0}
+ .pRegion,.pLocal{font-size:.94em;margin-left:-.4em}
+ .pScore{font-size:.95em}.pScore.est{font-size:.88em}
+ .pItem .i{width:12px;height:12px;margin-left:0}
+ .pBlank{width:calc(var(--units,1)*1.28em + .5em)}
+ .pNote{font-size:11.5px;line-height:1.4;gap:6px;margin-right:5px;padding-top:4px;text-wrap:pretty}
+ .pNote button{gap:3px;font-size:12px;padding:0;min-height:39px}
+ .pNote button svg{width:14px}
+ #brief>.pActions{margin-top:19px}
+ .pActions{gap:12px}.pBegin,.pPlay{min-width:0;min-height:45px;padding:6px 8px;font-size:16px;flex:1;gap:5px;border-radius:12px}
  .pBegin{font-size:17px;flex:1.24}.pBegin .i{width:19px}
- .tourInner{padding:13px 13px 19px}.tTop{font-size:18px}.tBar{gap:7px;font-size:13px}.tSheet{padding:13px 11px 20px}.tSheet div{font-size:21px}
- #tAuto{font-size:13px;min-width:80px;padding-left:0}.tSheet small{font-size:14px}
- .tExample{padding:15px 10px 11px}.tExample p{font-size:16px;min-height:3.1em}
- .tStage{min-height:100px;font-size:14px}.tStage svg{max-height:108px}
- .tMemo div,.tWords{font-size:17px}.tSort span,.tMatch span{padding:6px}.tPager{padding:3px 0}
+ #showcase{width:min(96vw,580px);border-radius:13px}
+ .tourInner{padding:13px 13px 19px}.tTop{font-size:18px}
+ .tReader{padding:6px 9px 14px}
+ .tBar{gap:8px;font-size:13px;margin:0 0 3px}
+ #tKind{font-size:13px}
+ #tStops{gap:3px}
+ #tStops i{height:5px}
+ #tAuto{font-size:13px;min-width:71px;padding:0;gap:4px}
+ .tDismiss{width:31px;height:31px}
+ .tDismiss svg{width:17px}
+ #tBody{padding:6px 4px 7px 0}
+ .examDetail{--fs:clamp(17px,4.6vw,21px);padding-block:18px 23px;min-height:clamp(337px,50dvh,435px)}
+ .examDetail h2{font-size:clamp(16px,4.5vw,23px);letter-spacing:0}
+ .examDetail .readingPrint p{line-height:1.65}
+ .examDetail h3{margin-block:.55em .35em}
+ .examStem{font-size:.94em;margin-top:1em}
+ .examNo{font-size:1em}
+ .examStem .pRegion{font-size:1.01em}.examStem .pScore{font-size:.97em}
+ .examStem .est{font-size:.93em}
+ .examLines{padding-inline:.15em;line-height:1.75}
+ .flowerPrint{font-size:.92em;gap:.4em}.flowerPrint span{gap:.26em}
+ .tPager{padding:9px 0 0;display:grid;grid-template-columns:1fr auto 1fr;gap:7px 2px}
+ .tPager button{font-size:15px;min-height:41px;gap:3px;padding:3px}
+ .tPager .pBegin{grid-area:2/1/3/4;min-height:43px;font-size:17px}
+ .tPager #turnPage{font-size:15px;gap:6px;padding-inline:11px}
+ .tPager .i{width:17px}
+ #showcase .tExample{padding:18px 12px;min-height:clamp(337px,50dvh,435px)}
+ #showcase .tExample h3{font-size:21px}
+ #showcase .tExample p{font-size:16px}
+ #showcase .tStage{min-height:100px;font-size:14px}.tStage svg{max-height:108px}
+ .tMemo div,.tWords{font-size:17px}.tSort span,.tMatch span{padding:6px}
  .tSay span{padding:10px}.tMatch span svg{height:34px;width:78px}.tPictures{gap:4px}
 }
 @media(max-width:385px){
  body:not(.isBrief) .brand svg,body:not(.isBrief) .tools .i{display:none}
- .pHow{font-size:12px;padding-left:4px}.pHow svg:last-child{width:10px}
- .pPrompt{font-size:15px}.pLabels,.pItem{grid-template-columns:20px minmax(0,1fr) 31px 31%}
- .pNote{gap:2px;font-size:11px}.pNote button svg{display:none}
- .pHeading p{font-size:12px}.pHeading h2{font-size:20px}
+ .pPage{--inset:9px;--mrg:13px}
+ .pClip{height:31px;left:2%;top:-8px}
+ .pPage h2{font-size:16px}
+ .pItem{font-size:15px}
+ .pNote button svg{display:none}
+ .pNote{font-size:11px}
+ .tBar{gap:5px}
 }
 @media(max-width:350px){
- .pPage{padding-inline:7px 5px}.pMargin,.pHow .i:last-child{display:none}
- .pGrade{margin-left:15px}.pActions{gap:7px}.pBegin,.pPlay{font-size:15px}
- .pHow{font-size:12px}.pPrompt{font-size:15px}.pProof b{font-size:10px}
  .isBrief #courses strong{font-size:14px}
+ .pPage h2{font-size:15px}
+ .pPage{--fs:15px;--mrg:11px}
+ .pMargin{font-size:9px}
+ .pItem{font-size:15px}.pItem .i{display:none}
+ .pClip{height:28px;left:1%}
+ #tKind,#tAt,#tAuto{font-size:12px}#tAuto{min-width:62px}
+ .pActions button{font-size:15px}
+ .tPager button{font-size:14px}
 }
 
+
+@media(max-width:670px){
+ .pPrompt,.examStem{text-wrap:balance}
+ .pPrompt{letter-spacing:-.018em}
+ .examLines .printPair{column-gap:1em;justify-content:space-between}
+ .tReader .examDetail .pClip{height:32px;left:3%}
+ .pPage h3{letter-spacing:.025em}
+ .examDetail .pBlank{width:calc(var(--units,1)*1.23em + .55em)}
+ .focusOne .pBlank,.focusTwo .pBlank{width:2.85em}
+}
+@media(max-height:690px) and (max-width:670px){
+ .tReader .tBar{margin-bottom:0}.examDetail{padding-block:11px 17px}
+ .examDetail h2{padding-bottom:5px}.examDetail h3{margin-block:.35em .19em}
+ .examStem{margin-top:.5em}.examLines{line-height:1.63;margin-top:.17em}
+}
+@media(max-height:610px) and (min-width:671px){
+ .examDetail{--fs:18px;min-height:304px;padding-block:11px 18px}
+ .examDetail h2{font-size:22px;padding-bottom:6px}
+ .examDetail h3{font-size:20px;margin-block:5px}
+ .tReader .tBar{margin-block:0}
+ .examStem{margin-top:.5em}
+ .examLines{margin-top:.15em;line-height:1.62}
+ #showcase .tExample{min-height:304px;padding-block:14px}
+}
+@media(max-height:540px) and (max-width:960px){
+ #showcase .tReader{padding-block:3px 10px}
+ #showcase .tPager{padding-top:4px}
+ #showcase .tExample{padding-block:12px}
+}
+@media(min-width:671px) and (max-height:685px){
+ .isBrief .shell{padding-block:7px 12px}
+ .isBrief header{margin-bottom:10px}
+ #brief .pOverview{--fs:17px;padding-block:12px 5px}
+ #brief .pOverview h2{font-size:23px;padding-bottom:6px}
+ #brief .pOverview h3{margin-block:.26em .09em}
+ #brief .readingPrint p{line-height:1.47}
+ #brief .pRows{margin-block:4px}
+ #brief .pItem{min-height:40px;padding-block:3px}
+ #brief .pNote{padding-top:1px}
+ #brief .pNote button{min-height:33px}
+ #brief>.pActions{margin-top:16px}
+ #brief>.pActions button{font-size:17px;min-height:41px;padding-block:6px}
+}
+@media(min-width:671px) and (max-width:960px) and (max-height:720px){
+ .isBrief .layout{gap:13px}
+ .isBrief .book{height:64px}
+ .isBrief .book .letter{gap:1px}
+ .isBrief .book small{display:none}
+ .isBrief #courses{gap:9px}
+ .isBrief #brief .pItem{min-height:38px;padding-block:3px}
+}
+@media(max-width:670px) and (max-height:800px), (min-width:671px) and (max-height:610px){
+ #brief>.pActions{position:sticky;bottom:0;padding:7px 6px max(10px,env(safe-area-inset-bottom));margin:10px -4px 0;z-index:2;background:linear-gradient(transparent,#f4f6ed 20% 100%);border-radius:10px}
+}
+@media(max-width:670px){
+ .tReader .examLines.focusTwo>div:first-child,.tReader .examLines.focusOne>div:first-child{text-wrap:balance}
+}
+
+.nobreak,.secondAnswer{white-space:nowrap}
+@media(max-width:670px){
+ .secondAnswer{display:block;padding-left:1.25em}
+}
 </style></head>
 <body class="isBrief"><div class="shell">
 <header><div class="brand"><svg width="49" height="49" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#135b51"/><circle cx="35" cy="16" r="5.2" fill="#ffd474"/><path d="M10 29q9-14 18-6t14 6l-13 8z" fill="#a1d980"/><path d="M20 25V9" stroke="#fff5db" stroke-width="2.2"/><path d="M20 9l10 4-10 4" fill="#ffb85a"/><path d="M6 28q10-1 20 6 9-7 20-6l-3 8q-9 1-17 6-8-5-17-6Z" fill="#fffae8"/><path d="M11 33q5 0 15 6 8-6 15-6" fill="none" stroke="#5aaba0" stroke-width="2"/></svg>课文冒险岛</div><div class="tools"><span id="count"></span><button type="button" id="sheetbtn" class="outline"></button><button type="button" data-act="menu" class="outline" id="gridbtn">题目一览</button></div></header>
@@ -916,16 +1041,16 @@ const printSources={
   yuhang:['杭州余杭区三下期末卷','杭州市余杭区 · 2025—2026 学年三下期末卷','第 20 题 · 《荷花》按原文填空','https://zy.21cnjy.com/26226233']
 }
 const papers=[
- {grade:'二年级上册',lead:'瑞安的期末卷里，青蛙和小鸟也来啦！',
+ {grade:'二年级上册',
   rows:[
-   ['青蛙在_，小鸟在_。','选图找位置','谁在什么地方？仔细看看两幅图，选出位置都对的那幅。','ruian','先选一幅图。看清青蛙和小鸟的位置，两个空就好填了。'],
-   ['青蛙认为天_，小鸟认为天_。','连线配看法','两位朋友说的可不一样。读读它们的话，帮它们各连一条线。','ruian','把它们和各自说的话连起来，再遇到填空就分得清了。'],
+   ['第_自然段写了它们的位置。青蛙在_，小鸟在_。','选图找位置','谁在什么地方？仔细看看两幅图，选出位置都对的那幅。','ruian','先选一幅图。看清青蛙和小鸟的位置，两个空就好填了。'],
+   ['青蛙认为天_，小鸟认为天_。','连线配看法','两位朋友说的可不一样。读读它们的话，帮它们各连一条线。','ruian','这次练第①问。把青蛙、小鸟和各自的看法连起来。'],
    ['圈出表示“看不到边”的词。','圈出关键词','回到小鸟说的话里，找一找哪个词能写出天很大。'],
    ['小鸟眼里的天空是什么样的？','选一片天空','听懂了小鸟的话，就能从两幅图里找出它看到的天。'],
-   ['这个故事告诉我们什么道理？','选出道理','想想它们为什么看到不一样的天，再挑出故事给我们的提醒。','ruian','试卷让你写出道理。我们先从两句话里选一句。'],
+   ['这个故事告诉我们什么道理？','选出道理','想想它们为什么看到不一样的天，再挑出故事给我们的提醒。','ruian','这次练第②问。我们先选一句，再试着说出道理。'],
    ['青蛙跳出井口后，会说些什么？','扮青蛙说话','你来当青蛙，先讲看到了什么，再讲现在怎么想。']
   ]},
- {grade:'二年级下册',lead:'期末卷也考过蜘蛛是怎么下来的！',
+ {grade:'二年级下册',
   rows:[
    ['_，黑沉沉地_。','选雨前的天','把课文里的这句话想成一幅画，再找出和它一样的天空。','rainFill','先选出雨前的天空。记住这幅画，再想想课文怎么写。'],
    ['文中写到了哪些小动物？','连线找动作','找到小动物，再往下读一步。雨停后，它们各自在干什么？','rainRead','卷子上要找出动物，闯关时再把它们和动作连起来。'],
@@ -934,40 +1059,117 @@ const papers=[
    ['课文是按什么顺序写的？','给雨景排序','把三张景物卡放回合适的时间，就能讲清这场雨的变化了。','rainRead','试卷问写作顺序。我们先把三幅雨景按先后排好。'],
    ['雨越下越大，窗外什么看不清了？','看图背两句','先看窗外，再把词语遮起来背一背。背完听原文，看看有没有漏掉什么。']
   ]},
- {grade:'三年级下册',lead:'温州的期末卷也请你给古桥配照片！',
+ {grade:'三年级下册',
   rows:[
    ['给古桥做名片。别名_，设计者_。','补全名片','先读小资料，再把桥的另一个名字和设计者放进名片。'],
-   ['按文中描写，哪张照片是赵州桥？','拍小桥洞','认一座桥，可以先看桥洞。拿起小相机，在图上找一个小桥洞。','ouhai','想选对照片，得先认出桥洞。用取景框找一找小桥洞。'],
+   ['哪幅图画的是赵州桥？','拍小桥洞','认一座桥，可以先看桥洞。拿起小相机，在图上找一个小桥洞。','ouhai','想选对照片，得先认出桥洞。用取景框找一找小桥洞。'],
    ['画出写小桥洞用处的句子。','点出原句','读一读发大水时的情形，点出写小桥洞帮了什么忙的那半句。'],
    ['“既……又……”写了哪两种好处？','选两种好处','把一句话分成两段读，看看“既”和“又”后面分别写了什么。'],
-   ['过渡句说了这座桥的哪两个特点？','连线找例子','读到两个特点还不够。找出文中能说明它们的例子，连一连。','fiveBridge','试卷问前后两部分各写了什么。先找特点，再连上例子。'],
+   ['写出过渡句，再填出桥的两个特点。','连线找例子','读到两个特点还不够。找出文中能说明它们的例子，连一连。','fiveBridge','试卷问前后两部分各写了什么。先找特点，再连上例子。'],
    ['当一回小导游，介绍一下赵州桥。','当小导游','挑一处你喜欢的地方，告诉游客它特别在哪儿。']
   ]},
- {grade:'三年级下册',lead:'五指山的期末卷也考过三种花姿！',
+ {grade:'三年级下册',
   rows:[
    ['“我”为什么赶紧跑向荷花池？','找出原因','回到故事开头，看看“我”一进公园就发现了什么。'],
-   ['把三种花姿和对应的句子连起来。','给荷花连线','把文字换成三朵白荷花。看看花瓣和花心，哪一句写的是哪一朵？','fiveFlower','试卷把句子和开放的状态相连。我们换成看图连线。'],
-   ['荷叶_的，像一个个碧绿的大圆盘。','圈出关键词','试着在句子里找出写荷叶又多又密的词。下次填空就有线索了。','yuhang','原题有几个空。先看写荷叶的这一空，读原句找词。'],
+   ['把描写荷花的句子与花姿连起来。','给荷花连线','把文字换成三朵白荷花。看看花瓣和花心，哪一句写的是哪一朵？','fiveFlower','试卷把句子和开放的状态相连。我们换成看图连线。'],
+   ['荷叶_的，像一个个_的大圆盘。','圈出关键词','试着在句子里找出写荷叶又多又密的词。下次填空就有线索了。','yuhang','卷上有三个空。先找写荷叶又多又密的词，填好第一空。'],
    ['白荷花是怎样“冒”出来的？','选图看变化','仔细看花和叶子的位置。哪组图画出了“冒出来”的感觉？','fiveFlower','卷上要辨别两种说法。我们把说法画出来，请你选一组。'],
    ['哪些是“我”看到的，哪些是想象的？','给画面分类','读读四张卡片，把眼前的景物和“我”想象的画面分开。'],
    ['照课文的顺序，补全三种花姿的描写。','看图背花姿','借着三幅图，把三句“有的……”连着背出来，再听原文核对。']
   ]}
 ]
 
+// 同一道原题在闯关中拆开练，卷面只显示一次整题分值。没有核实分值的题单独标“参考”。
+const examHeads={
+ ruian:['浙江·期末','瑞安市二年级语文期末试卷'],
+ rainFill:['二下·期末','二年级下册语文期末试卷（一）'],
+ rainRead:['二下·期末','二年级下册语文期末检测卷（二）'],
+ ouhai:['浙江·期末','温州市瓯海区三年级语文期末试卷'],
+ fiveBridge:['海南·期末','五指山市三年级语文期末试卷'],
+ fiveFlower:['海南·期末','五指山市三年级语文期末试卷'],
+ yuhang:['浙江·期末','杭州市余杭区三年级语文期末试卷']
+}
+const intros=[
+ '青蛙问小鸟：“你从哪儿来呀？”小鸟回答说：“我从天上来，飞了一百多里，口渴了，下来找点儿水喝。”',
+ '树上的叶子一动不动，蝉一声也不叫。……闪电越来越亮，雷声越来越响。',
+ '赵州桥非常雄伟。桥长五十多米，有九米多宽，中间行车马，两旁走人。',
+ '这么多的白荷花，一朵有一朵的姿势。看看这一朵，很美；看看那一朵，也很美。'
+]
+const wellTalk='青蛙说：“朋友，别说大话了！天不过井口那么大，还用飞那么远吗？”\n小鸟说：“你弄错了。天无边无际，大得很哪！”'
+const views={points:6,reading:wellTalk,stem:'读一读青蛙和小鸟的对话，完成填空。',lines:['① 青蛙认为天___，<span class="secondAnswer">小鸟认为天___。</span>','② 这个故事告诉我们什么道理？','~']}
+const examItems=[
+ [
+  {points:3,reading:wellLine+'\n青蛙问小鸟：“你从哪儿来呀？”',stem:'读短文，填空。',lines:['第_自然段写了青蛙和小鸟所在的位置。','青蛙在__，小鸟在__。']},
+  {...views,partner:5},
+  {ref:2,reading:wellTalk,stem:'用“○”圈出小鸟说的表示“看不到边”的四字词语。'},
+  {ref:2,reading:'小鸟说：“你弄错了。天无边无际，大得很哪！”',stem:'小鸟眼中的天是什么样的？在正确的说法后面打“√”。',lines:['① 天空一直伸向远方，望不到边。（　　）','② 抬头望去，天只有圆圆的一小块。（　　）']},
+  {...views,partner:2},
+  {ref:3,reading:'小鸟也笑了，说：“朋友，你是弄错了。不信，你跳出井来看一看吧。”',stem:'想象一下，青蛙跳出井口后会对小鸟说些什么？',lines:['青蛙说：“______”']}
+ ],
+ [
+  {ref:2,reading:'树上的叶子一动不动，蝉一声也不叫。',stem:'回忆课文，把写雷雨前天空的句子补充完整。',lines:['____，黑沉沉地____。']},
+  {points:2,reading:'雨停了。太阳出来了。一条彩虹挂在天空。蝉叫了。蜘蛛又坐在网上。池塘里水满了，青蛙也叫起来了。',stem:'《雷雨》里写到了哪些小动物？请写出它们的名字。',lines:['~']},
+  {ref:1,reading:'忽然一阵大风，吹得树枝乱摆。',stem:'按课文内容填空。',lines:['一只蜘蛛从网上___，逃走了。']},
+  {ref:2,reading:webLine,stem:'加点的“垂”字写出了蜘蛛怎样的动作？请选一选。（　　）',lines:['A. 顺着树干爬下来。','B. 吊着一根丝落下来。','C. 从网上跳下来。'],dot:'垂'},
+  {points:3,reading:'闪电越来越亮，雷声越来越响。……渐渐地，渐渐地，雷声小了，雨声也小了。',stem:'作者是按什么顺序写这场雷雨的？把三个阶段按顺序写在横线上。',lines:['__　→　__　→　__']},
+  {ref:3,reading:'哗，哗，哗，雨下起来了。',stem:'按课文内容补充写雨景的句子。',lines:['雨越下越大。往窗外望去，__，__，都___了。']}
+ ],
+ [
+  {ref:2,reading:intros[2],stem:'根据课文，把下面的赵州桥名片补充完整。',lines:['桥名　赵州桥　　所在地　河北省赵县','别名　___　　　设计者　___']},
+  {ref:1,reading:sideHoles,stem:'读选文，选出赵州桥的样子。（　　）',figure:'bridge'},
+  {ref:2,reading:'平时，河水从大桥洞流过，发大水的时候，河水还可以从四个小桥洞流过。',stem:'用“______”画出写发大水时小桥洞有什么用的部分。'},
+  {ref:2,reading:'这种设计，在建桥史上是一个创举，既减轻了流水对桥身的冲击力，使桥不容易被大水冲毁，又减轻了桥身的重量，节省了石料。',stem:'小桥洞的设计有哪两个好处？请分两点写下来。',lines:['① ______','② ______']},
+  {points:4,reading:'栏板上雕刻着精美的图案。',stem:'按课文填空。',lines:['文中的过渡句是“______”。','前一部分写桥的__，后一部分写桥的__。']},
+  {ref:3,reading:pretty,stem:'如果你是小导游，你会怎样向游客介绍赵州桥？请选择一个特点，举个例子说一说。',lines:['~','~']}
+ ],
+ [
+  {ref:2,reading:'清早，我到公园去玩，一进门就闻到一阵清香。我赶紧往荷花池边跑去。',stem:'“我”一进公园，为什么就赶紧往荷花池边跑去？',lines:['~']},
+  {points:3,reading:'荷花已经开了不少了。……白荷花在这些大圆盘之间冒出来。',stem:'把句子和相应的花姿连起来。',figure:'flowers'},
+  {ref:3,reading:'荷花已经开了不少了。',stem:'根据课文补全下列句子。',lines:['荷叶___的，像一个个___的大圆盘。……有的花瓣儿全展开了，露出嫩黄色的___。']},
+  {points:2,reading:riseLine,stem:'句子里的“冒”字写出了什么？（　　）',lines:['A. 花瓣慢慢展开，露出了花心。','B. 白荷花从密密的荷叶间向上长出来。'],dot:'冒'},
+  {ref:2,reading:'我忽然觉得自己仿佛就是一朵荷花，穿着雪白的衣裳，站在阳光里。',stem:'在括号里填序号。哪些是“我”看到的，哪些是“我”想象的？',lines:['① 小鱼告诉我好梦','② 荷叶挨挨挤挤','③ 花瓣儿全展开了','④ 我变成一朵荷花','看到的（　 　）　　想象的（　 　）']},
+  {ref:3,reading:'这么多的白荷花，一朵有一朵的姿势。',stem:'按课文描写的顺序，补全三种荷花的样子。',lines:['有的______。','有的______，露出嫩黄色的小莲蓬。','有的还是___，看起来饱胀得马上要破裂似的。']}
+ ]
+]
+const paperFittings=`<span class="pMargin" aria-hidden="true"><i></i>密<i></i>封<i></i>线<i></i></span>
+<svg class="pClip" viewBox="0 0 59 83" aria-hidden="true"><path d="M10 8v54a17 17 0 0 0 34 0V19a11 11 0 0 0-22 0v42a5 5 0 0 0 10 0V26" stroke="#b99984" fill="none" stroke-width="3.3" stroke-linecap="round"/><path d="M16 32q2 15 15 16-13 1-15 16-2-15-15-16 13-1 15-16" fill="#c39779" stroke="#fff6ec"/></svg>`
+function inkLine(t){
+ if(/[^（]　{2,}/.test(t))return '<div class="printPair">'+t.split(/　{2,}/).map(part=>inkLine(part)).join('')+'</div>'
+ return t==='~'?'<div class="ruleLine"></div>':'<div>'+t.replace(/(_+)([，。、”！：？]?)/g,(_,x,stop)=>`<span class="nobreak"><span class="pBlank" aria-label="空格" style="--units:${x.length}"></span>${stop}</span>`)+'</div>'
+}
+function originTag(i){
+ const key=papers[c].rows[i][3]
+ return key?`<b class="pRegion">【${examHeads[key][0]}】</b>`:'<b class="pLocal">【同课练习】</b>'
+}
+function scoreLabel(i,brief=false){
+ const {points,ref,partner}=examItems[c][i]
+ const extra=partner?(brief?`与第${partner}题共`:'共'):''
+ return `<span class="pScore${ref?' est':''}">（${ref?'参考':extra}${points||ref}分）</span>`
+}
+function printFigure(kind){
+ if(kind==='bridge'){
+  const bridges=['M6 57V30Q100 -9 194 30V57H158A58 36 0 0 0 42 57Z M23 40a13 10 0 1 1 26 0Z M151 40a13 10 0 1 1 26 0Z','M6 57V30Q100 -9 194 30V57H158A58 33 0 0 0 42 57Z M12 44a11 11 0 0 1 22 0Z M36 31a10 9 0 0 1 20 0Z M144 31a10 9 0 0 1 20 0Z M166 44a11 11 0 0 1 22 0Z','M6 57V30Q100 -9 194 30V57H158A58 36 0 0 0 42 57Z']
+  return `<div class="bridgePrint">${bridges.map((d,index)=>`<div><svg viewBox="0 0 200 65" aria-hidden="true"><g fill="none" stroke="#333" stroke-width="1.7"><path d="M6 24Q100 -15 194 24M3 57h194M8 23v9M30 15v9M53 9v9M76 6v9M100 4v9M124 6v9M147 9v9M170 15v9M192 23v9"/><path d="${d}" fill="#edeae6" fill-rule="evenodd"/></g></svg>${'ABC'[index]}.</div>`).join('')}</div>`
+ }
+ if(kind==='flowers')return '<div class="flowerPrint"><div><span>才展开两三片花瓣儿</span><span>花瓣儿全展开了</span><span>还是花骨朵儿</span></div><div><span>全部开放</span><span>含苞待放</span><span>刚刚开放</span></div></div>'
+ return ''
+}
+function printExam(i){
+ const {reading,stem,lines=[],dot,figure,partner}=examItems[c][i]
+ const key=papers[c].rows[i][3]
+ const title=key?examHeads[key][1]:papers[c].grade+'语文同步练习卷'
+ const pieces=reading.split('\n').map(t=>`<p>${dot?t.replace(dot,'<span class="inkDot">'+dot+'</span>'):t}</p>`).join('')
+ return `<article class="pPage examDetail">${paperFittings}<h2>${title}</h2>
+ <h3>${lessons[c].title}（节选）</h3><div class="readingPrint">${pieces}</div>
+ <div class="examStem"><span class="examNo">${i+1}．</span>${originTag(i)}${stem}${scoreLabel(i)}</div>
+ <div class="examLines${partner?(partner===5?" focusOne":" focusTwo"):""}">${lines.map(inkLine).join('')}${printFigure(figure)}</div></article>`
+}
+
 Object.assign(shapes,{startTour:'M5 3L20 12 5 21Z',pauseTour:'M8 5v14M16 5v14',chev:'M9 6l6 6-6 6',smallPaper:'M5 3h11l3 3v15H5zM9 8h4m-4 4h6m-6 4h4'})
 const tour=$('showcase')
 let pageIndex=0, moving=false, tourTimer=0, resumeSheet=false
-const blankText=t=>t.replaceAll('_','<span class="pBlank" aria-label="空格"></span>')
+const blankText=t=>t.replace(/_([，。、”？]?)/g,'<span class="nobreak"><span class="pBlank" aria-label="空格"></span>$1</span>')
 const startText=()=>resumeSheet?'回到第 '+(q+1)+' 题':doneCount(c)===6?'回顾练习':doneCount(c)?'继续第 '+(q+1)+' 题':'开始闯关'
-function paperArt(){
- const scene=c===0?`<div class="pFrog">${frog()}</div><div class="pBird">${bird()}</div>`:`<div class="pScenery">${draw(cover[c],['','130 0 660 340','0 0 900 404','260 0 620 366'][c])}</div>`
- return `<div aria-hidden="true" class="pArt">${scene}<svg viewBox="0 0 210 126">
-  <g fill="#ffb635"><path d="M32 25q1 10 10 11-9 1-10 11-2-10-10-11 9-1 10-11M184 49q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9M136 6q2 7 7 8-5 1-7 8-1-7-7-8 6-1 7-8"/></g>
-  <g stroke-linejoin="round"><path d="M12 88q55-12 93 3 34-15 93-3l-8 28q-40-7-85 7-37-13-85-7z" fill="#167369" stroke="#155854" stroke-width="3"/>
-  <path d="M17 85q48-14 88 7 42-21 88-7l-10 26q-38-6-78 9-36-13-78-9z" fill="#ffe4a2" stroke="#ad834a" stroke-width="2"/>
-  <path d="M22 78q43-12 83 14 39-25 83-14l-7 27q-36-6-76 13-35-18-75-13z" fill="#fffdf2" stroke="#ac8345" stroke-width="2"/>
-  <path d="M105 92v25M42 84q25 0 47 10m-43-2q21-1 43 9m32-7q22-10 46-10m-46 17q21-10 43-9" stroke="#ccaf7c" fill="none" stroke-width="2.5" stroke-linecap="round"/></g></svg></div>`
-}
 function openSheet(j,back=false){
  stopReading()
  if($('grid').open)$('grid').close()
@@ -981,25 +1183,20 @@ function openSheet(j,back=false){
  $('actions').replaceChildren()
  navigation()
  document.body.classList.add('isBrief')
- const {grade,lead,rows}=papers[c]
- $('brief').innerHTML=`<div class="pPage">
- <div class="pMargin" aria-hidden="true"><i></i><i></i><span>装</span><span>订</span><span>线</span></div>
- <svg class="pClip" aria-hidden="true" viewBox="0 0 40 76"><path d="M8 18v-4Q8 3 18 3q11 0 11 11v45q0 10-8 10t-8-10V22q0-6 5-6t5 6v35" fill="none" stroke="#d99226" stroke-width="4" stroke-linecap="round"/></svg>
- <div class="pHeading">
- <div class="pGrade">${grade} · 语文 <i></i> 3 关 6 题</div>
- <h2 id="pTitle">《${lessons[c].title}》<em>怎么考？</em></h2>
- <p>${lead}</p>${paperArt()}</div>
- <div class="pLabels"><span>试卷上这样问</span><span>岛上这样练</span></div>
- <div class="pRows">${rows.map(([prompt,action,tip,ref],i)=>`<button class="pItem" type="button" data-paper="show-${i}" aria-haspopup="dialog">
- <span class="pNum">${i+1}</span><span class="pPrompt">${blankText(prompt)}</span><span class="pProof">${ref?'<b>考过</b>':''}</span>
- <span class="pHow">${ic(lessons[c].qs[i].k)}${action}${ic('chev')}</span>
- </button>`).join('')}</div>
- <div class="pNote"><span><b>考过</b> 表示真题改编，其余是同课练习。</span><button data-paper="sources">${ic('smallPaper')}查看出处</button></div>
- <div class="pActions"><button data-paper="play" class="pPlay">${ic('startTour')}逐题演示</button>
- <button data-paper="begin" class="pBegin">${startText()}${ic('next')}</button></div>
- </div>`
+
+ const {grade,rows}=papers[c]
+ $('brief').innerHTML=`<div class="pPage pOverview">${paperFittings}
+ <h2 id="pTitle">${grade}语文课内阅读练习卷</h2>
+ <h3>${lessons[c].title}（节选）</h3>
+ <div class="readingPrint"><p>${intros[c]}</p></div>
+ <div class="pRows">${rows.map(([prompt],i)=>`<button class="pItem" type="button" data-paper="show-${i}" aria-haspopup="dialog">
+ <span class="pNum">${i+1}.</span><span class="pPrompt">${originTag(i)}${blankText(prompt)}${scoreLabel(i,true)}</span>${ic('chev')}</button>`).join('')}</div>
+ <div class="pNote"><span>点题看演示。标“参考”的分值由本卷拟定。</span><button data-paper="sources">${ic('smallPaper')}真题出处</button></div>
+ </div><div class="pActions"><button data-paper="play" class="pPlay">${ic('startTour')}逐题演示</button>
+ <button data-paper="begin" class="pBegin">${startText()}${ic('next')}</button></div>`
  window.scrollTo(0,0)
 }
+
 function miniature(i){
  const x=lessons[c].qs[i]
  const list=(arr,tag='span')=>arr.map(v=>`<${tag}>${v}</${tag}>`).join('')
@@ -1014,42 +1211,53 @@ function miniature(i){
   case 'say':return `<div class="tSay">${c?draw(cover[c]):frog()}<span>${x.start}</span></div>`
  }
 }
+
+let gameSide=false
 function setMoving(on){
  clearTimeout(tourTimer)
  moving=on&&!document.hidden
  const control=$('tAuto')
  if(!control)return
- control.innerHTML=moving?ic('pauseTour')+'暂停':ic('startTour')+(pageIndex===5?'重播':'自动播放')
- if(moving)tourTimer=setTimeout(()=>showPage(pageIndex+1,true),8000)
+ control.innerHTML=moving?ic('pauseTour')+'暂停':ic('startTour')+(pageIndex===5&&gameSide?'重播':'自动播放')
+ if(moving)tourTimer=setTimeout(()=>{
+  if(!tour.open||!$('tBody'))return
+  if(gameSide)showPage(pageIndex+1,true)
+  else changeSide(true,true)
+ },gameSide?4500:6500)
+}
+function changeSide(game,auto=false){
+ const i=pageIndex
+ gameSide=game
+ const [,method,how,ref,detail]=papers[c].rows[i]
+ $('tKind').textContent=game?'闯关演示':ref?'真题改编':'同课练习'
+ $('tBody').innerHTML=game?`<div class="tExample"><h3>${ic(lessons[c].qs[i].k)}${method}</h3>
+ <p>${detail||how}</p><div class="tStage" aria-hidden="true">${miniature(i)}</div></div>`:printExam(i)
+ $('turnPage').innerHTML=game?ic('smallPaper')+'回看试卷':ic(lessons[c].qs[i].k)+'岛上怎么练'
+ setMoving(auto&&!(i===5&&game))
+ tour.scrollTop=0
+ $('tBody').scrollTop=0
 }
 function showPage(i,auto=false){
  pageIndex=i
- const [prompt,method,how,ref,detail]=papers[c].rows[i],from=printSources[ref]
  if(!$('tBody')){
-  tour.innerHTML=`<div class="tourInner"><div class="tTop"><b>《${lessons[c].title}》逐题演示</b><button data-paper="close" aria-label="关闭演示">${ic('close')}</button></div>
-  <div class="tBar"><span id="tAt"></span><div id="tStops">${papers[c].rows.map((_,k)=>`<button data-paper="show-${k}" aria-label="看第${k+1}题"><i></i></button>`).join('')}</div><button id="tAuto" data-paper="auto"></button></div>
+  tour.innerHTML=`<div class="tourInner tReader"><div class="tBar">
+  <b id="tKind"></b><span id="tAt"></span><div id="tStops">${papers[c].rows.map((_,k)=>`<button data-paper="show-${k}" aria-label="看第${k+1}题"><i></i></button>`).join('')}</div>
+  <button id="tAuto" data-paper="auto"></button><button data-paper="close" class="tDismiss" aria-label="返回小卷">${ic('close')}</button></div>
   <div id="tBody" aria-live="polite"></div>
-  <div class="tPager"><button data-paper="before">${ic('prev')}上一题</button><button data-paper="after"></button></div>
-  <div class="pActions"><button class="pPlay" data-paper="close">返回小卷</button><button class="pBegin" data-paper="begin">${startText()}${ic('next')}</button></div></div>`
+  <div class="tPager"><button data-paper="before">${ic('prev')}上一题</button>
+  <button id="turnPage" data-paper="flip"></button><button data-paper="after"></button>
+  <button class="pBegin" data-paper="begin">${startText()}${ic('next')}</button></div></div>`
  }
  $('tAt').textContent=`第 ${i+1} / 6 题`
  Array.from($('tStops').children).forEach((el,k)=>el.setAttribute('aria-current',k===i?'step':'false'))
- $('tBody').innerHTML=`<div class="tPage">
- <div class="tSheet"><small>${from?'真题改编 · '+from[0]:'同课练习 · '+papers[c].grade}</small>
- <div>${blankText(prompt)}</div></div>
- <div class="tExample"><span class="tArrow">${ic('next')}</span>
- <h3>${ic(lessons[c].qs[i].k)}${method}</h3>
- <p>${detail||how}</p>
- <div class="tStage" aria-hidden="true">${miniature(i)}</div></div></div>`
  tour.querySelector('[data-paper="before"]').disabled=i===0
  tour.querySelector('[data-paper="after"]').innerHTML=i===5?'看完了'+ic('check'):'下一题'+ic('next')
- setMoving(auto&&i<5)
- tour.scrollTop=0
+ changeSide(false,auto)
 }
 function showRefs(){
  const keys=[...new Set(papers[c].rows.map(r=>r[3]).filter(Boolean))]
- tour.innerHTML=`<div class="tourInner tRefs"><div class="tTop"><b>《${lessons[c].title}》考题出处</b><button data-paper="close" aria-label="关闭出处">${ic('close')}</button></div>
- <p>小卷根据公开试卷的考点改写。闯关时，做题的方式会有变化。没盖章的题是同课拓展练习。</p>
+ tour.innerHTML=`<div class="tourInner tRefs"><div class="tTop"><b>《${lessons[c].title}》真题出处</b><button data-paper="close" aria-label="关闭出处">${ic('close')}</button></div>
+ <p>带期末标记的题目按公开试卷改编。标“参考”的分值为本卷建议分，其他分值来自原卷。${c===0?'第 2、5 题出自原卷同一道题，合计 6 分。':c===1?'两份试卷未注明地区。':''}</p>
  ${keys.map(key=>{
   const [,name,desc,url]=printSources[key]
   return `<a href="${url}" target="_blank" rel="noopener noreferrer"><small>对应第 ${papers[c].rows.flatMap((r,i)=>r[3]===key?[i+1]:[]).join('、')} 题</small><strong>${name}</strong><span>${desc} ↗</span></a>`
@@ -1057,6 +1265,7 @@ function showRefs(){
  <p>点击可到第三方网站查看试卷，部分页面仅提供预览。</p>
  <button class="pPlay" data-paper="close">返回小卷</button></div>`
 }
+
 function paperAction(e){
  const op=e.target.closest('[data-paper]')?.dataset.paper
  if(!op)return
@@ -1074,15 +1283,16 @@ function paperAction(e){
   else showPage(pageIndex+(op==='before'?-1:1))
   return
  }
+ if(op==='flip'){changeSide(!gameSide);return}
  if(op==='auto'){
-  if(!moving&&pageIndex===5)showPage(0,true)
+  if(!moving&&pageIndex===5&&gameSide)showPage(0,true)
   else setMoving(!moving)
   return
  }
  if(op==='sources')showRefs()
  else if(op==='play')showPage(0,true)
  else if(op.startsWith('show-'))showPage(+op.slice(5))
- if(!tour.open)tour.showModal()
+ if(!tour.open){tour.showModal();tour.scrollTop=0}
 }
 $('brief').addEventListener('click',paperAction)
 $('sheetbtn').addEventListener('click',()=>openSheet(c,true))
